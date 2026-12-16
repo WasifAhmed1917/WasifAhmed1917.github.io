@@ -128,9 +128,7 @@
     }
 
     .brand-name {
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      display: inline-block;
       font-family: var(--font-crossy);
       font-weight: 700;
       font-size: clamp(1.3rem, 2.3vw, 1.75rem);
@@ -141,13 +139,6 @@
         0 2px 0 var(--brand-edge-1),
         0 4px 0 var(--brand-edge-2);
       transition: transform 0.15s ease;
-    }
-
-    .brand-mark {
-      width: clamp(24px, 1.35em, 36px);
-      height: auto;
-      flex: none;
-      image-rendering: pixelated;
     }
 
     .brand-name:hover {
@@ -568,8 +559,7 @@
       <div class="header-top">
         <div class="brand-block">
           <a href="#town" class="brand-name" id="home-brand" aria-label="Wasif Ahmed — Return to world">
-            <img class="brand-mark" src="assets/wasif-mark.png?v=2" width="36" height="36" alt="W" />
-            <span>ASIF AHMED</span>
+            WASIF AHMED
           </a>
           <p class="brand-tagline">
             LLM alignment · reasoning · interpretability
