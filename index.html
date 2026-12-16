@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Serif+4:opsz,wght@32,600&amp;display=swap" />
   <style>
     :root {
       /* Natural Air & Sky Palette for Home World (Day Mode) */
@@ -365,6 +366,7 @@
     }
 
     .profile {
+      font-family: "Source Sans 3", system-ui, sans-serif;
       position: relative;
       z-index: 1;
       background: var(--paper);
@@ -386,7 +388,8 @@
       align-self: start;
       display: grid;
       gap: 10px;
-      font-size: .9rem;
+      font-size: 1rem;
+      font-weight: 500;
     }
 
     .profile a {
@@ -412,7 +415,8 @@
 
     .profile section {
       scroll-margin-top: 42px;
-      font: 1.0625rem/1.65 system-ui, sans-serif;
+      font-size: 1.125rem;
+      line-height: 1.6;
     }
 
     .profile section + section {
@@ -422,17 +426,17 @@
     }
 
     .profile h1, .profile h2 {
-      font: 600 1.4rem/1.3 var(--font-mono);
-      letter-spacing: -.035em;
+      font: 600 2rem/1.2 "Source Serif 4", Georgia, serif;
+      letter-spacing: -.025em;
       margin: 0 0 18px;
     }
 
-    .profile h1 { font-size: 2rem; }
-    .profile h3 { font-size: 1.1rem; line-height: 1.4; margin: 0; }
+    .profile h1 { font-size: clamp(2.5rem, 5vw, 3.25rem); }
+    .profile h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; margin: 0; }
     .profile p { margin: 6px 0 14px; }
     .profile article + article { margin-top: 26px; }
-    .profile .meta { color: var(--home-muted); font: .875rem/1.5 var(--font-mono); }
-    .contacts { display: flex; flex-wrap: wrap; gap: 8px 20px; font: .94rem var(--font-mono); }
+    .profile .meta { color: var(--home-muted); font-size: .96rem; line-height: 1.45; }
+    .contacts { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 500; }
 
     @media (max-width: 760px) {
       .profile-layout { display: block; padding: 0 0 56px; }
