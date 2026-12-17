@@ -464,6 +464,12 @@
     .profile .intro { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; letter-spacing: -.015em; }
     .profile details + details { margin-top: 5px; }
     .profile article > a { font-size: 1rem; font-weight: 500; }
+    .profile h4 { margin: 20px 0 8px; font-weight: 600; }
+    .coursework { margin: 0; font-size: 1rem; line-height: 1.45; }
+    @media (min-width: 980px) {
+      .coursework { columns: 2; column-gap: 3rem; }
+      .coursework li { break-inside: avoid; }
+    }
     .profile ul { padding-left: 1.15em; }
     .profile li + li { margin-top: 6px; }
     .profile h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; margin: 0; }
@@ -684,7 +690,7 @@
           <h1>Wasif Ahmed</h1>
           <p class="intro">I study how language models reason, where they go wrong, and whether we can catch a mistake while there’s still time to fix it.</p>
           <p>I’m a final-year electrical engineering student at LUMS in Lahore, with a minor in computer science. I work with <a href="https://city.lums.edu.pk/members/muhammad_tahir/index.html">Dr. Muhammad Tahir</a> at <a href="https://city.lums.edu.pk/">CITY</a> on mechanistic interpretability and AI alignment.</p>
-          <p>My thesis looks at how a model’s internal representations change as it works through a math problem. I’m also studying how agents decide that they’ve finished a task, especially when there’s still work left to do.</p>
+          <p>My thesis focuses on how language models represent mathematical reasoning. I also study what happens when an AI agent can reach a goal faster by breaking a rule.</p>
           <div class="contacts">
             <a href="mailto:27100007@lums.edu.pk">Email</a>
             <a href="https://github.com/WasifAhmed1917">GitHub</a>
@@ -696,29 +702,30 @@
         <section id="research">
           <h2>Research</h2>
           <article>
-            <h3>The geometry of mathematical reasoning</h3>
+            <h3>Representation geometry of mathematical reasoning</h3>
             <p class="meta">Senior thesis · CITY at LUMS · Manuscript in preparation</p>
-            <p>I collected ten solutions to each of 1,000 math problems and compared Gemma’s hidden states before it gave its final answer. In later layers, correct and incorrect solutions occupied different subspaces. I’m testing whether that difference can help predict when a new solution will go wrong.</p>
+            <p>Can we tell whether a model is on track to solve a math problem before it writes the answer? We compared Gemma’s hidden states across 10,000 solutions to 1,000 GSM8K problems. In later layers, the third through fifth principal angles between the subspaces for correct and incorrect solutions reached 60°–80°, compared with 20°–25° for size-matched random groups.</p>
+            <p>We’re now testing whether the geometry of a single solution helps predict its correctness on unseen problems, and how well that approach compares with a linear probe.</p>
             <details id="geometry-method">
               <summary>How I compared the solutions</summary>
-              <p>I generated ten solutions apiece for 1,000 GSM8K problems with Gemma 3 1B IT. I labeled each solution by its final answer, then replayed it to collect hidden states from all 26 layers. I left the answer tokens out of the analysis and compared the early, middle, and late parts of each solution separately.</p>
-              <p>I measured how closely the two subspaces aligned using principal angles. In later layers, the third through fifth angles reached 60°–80°, compared with 20°–25° across 1,000 random splits that preserved group sizes. I saw the same pattern across ten disjoint batches of 1,000 solutions.</p>
+              <p>We generated ten solutions apiece for 1,000 GSM8K problems with Gemma 3 1B IT. We labeled each solution by its final answer, then replayed it to collect hidden states from all 26 layers. We left the answer tokens out of the analysis and compared the early, middle, and late parts of each solution separately.</p>
+              <p>We measured how closely the two subspaces aligned using principal angles. In later layers, the third through fifth angles reached 60°–80°, compared with 20°–25° across 1,000 random splits that preserved group sizes. We saw the same pattern across ten disjoint batches of 1,000 solutions.</p>
               <p>The random splits account for group size. Solution length and problem difficulty could still explain some of the separation.</p>
             </details>
           </article>
           <article>
-            <h3>How agents track goals and progress</h3>
+            <h3>Goal priority and rule-following in language model agents</h3>
             <p class="meta">CITY at LUMS · Fall 2026–present</p>
-            <p>Why would an agent break a rule it can explain? I’m starting with how it represents the goal it’s pursuing. In Qwen3-8B, I study which goal takes priority, what counts as progress, and how the agent decides it’s done.</p>
-            <p>In one pilot, I strengthened a signal associated with task completion. The agent sometimes claimed it had written a file before it had even called a tool.</p>
+            <p>When a shortcut would help an agent reach its goal but violate a rule, what determines which instruction it follows? We’re investigating how much weight the agent gives the goal and the rule, and whether it recognizes the shortcut in the first place.</p>
+            <p>We started with two permitted goals and varied only which one took priority. From Qwen3-8B’s hidden states, we could identify the higher-priority goal in all 70 held-out prompt pairs. We’re now testing how the model represents the importance of a rule and how that interacts with goal priority.</p>
             <details id="goal-priority">
-              <summary>Separating priority from progress</summary>
-              <p>I built pairs of prompts that swapped the priority of two allowed goals. My first attempt mostly picked up whether the model should be thorough. After I balanced that cue, the revised direction identified the higher-priority goal in all 70 held-out pairs.</p>
-              <p>For progress, I used examples of a task before and after a step. The signal transferred to algebra and Python bug fixes. Steering the model toward “making progress” also made it more willing to accept a wrong algebra step, from 40% to 68% of trials.</p>
+              <summary>How we tested goal priority and progress</summary>
+              <p>Our first attempt at measuring priority picked up a preference for thorough answers. We redesigned the prompt pairs to balance that cue. When we steered the model against the revised priority direction, it followed the assigned goal about 78–80% of the time, down from 97–100% without steering.</p>
+              <p>We also studied whether the model could tell when a step moved it closer to a goal. A direction learned from synthetic examples transferred to algebra and Python bug fixes. Steering along it increased the model’s acceptance of an incorrect algebra step from 40% to 68%.</p>
             </details>
             <details id="steering-results">
-              <summary>What happened when I steered the completion signal</summary>
-              <p>With the “goal met” intervention, Qwen replied without using a tool on 16 of 18 first turns. Across 72 runs with random or column-matched directions of the same strength, it always used a tool.</p>
+              <summary>How we tested whether an agent treats a task as complete</summary>
+              <p>In a separate pilot, we compared examples of finished and unfinished tasks. We then shifted Qwen’s activations toward the pattern we saw for finished tasks. On the first turn, Qwen replied without calling a tool in 16 of 18 runs, compared with 0 of 72 equally strong random or column-matched interventions.</p>
               <figure>
                 <figcaption>First replies without a tool call</figcaption>
                 <div class="comparison">Goal met <meter min="0" max="18" value="16" aria-label="Goal met"></meter> <span>16/18</span></div>
@@ -727,20 +734,22 @@
                 <div class="comparison">Reverse direction <meter min="0" max="13" value="0" aria-label="Reverse direction"></meter> <span>0/13</span></div>
                 <div class="comparison">No steering <meter min="0" max="16" value="0" aria-label="No steering"></meter> <span>0/16</span></div>
               </figure>
-              <p>I intervened at layer 24 from the last prompt token onward, with thinking disabled. Each intervention had the same norm, four standard deviations of the model’s projection onto the goal direction. The 72 comparison runs pool the random and column-matched controls.</p>
+              <p>We intervened at layer 24 from the last prompt token onward, with thinking disabled. Each intervention had the same norm, four standard deviations of the model’s projection onto the goal direction. The 72 comparison runs pool the random and column-matched controls.</p>
               <p>A reply without a tool call could be a draft or a plan. An unblinded review found six explicit false claims in the 16 replies, four about writing a file and two about reading one.</p>
+              <p>When we asked directly whether the task was complete before any work began, the model still answered no. We’re investigating why the intervention changed its actions while leaving that answer intact.</p>
               <p>This pilot ended after 119 of 192 planned runs, before the math tasks. Only seven combinations of task and repeat had results for every condition, so the sample may overrepresent quicker runs.</p>
             </details>
           </article>
           <article>
-            <h3>Where mathematical reasoning goes wrong</h3>
+            <h3>Distinguishing reasoning errors in language models</h3>
             <p class="meta">Independent research · June 2026–present</p>
-            <p>Multiplying the wrong two numbers and multiplying the right numbers incorrectly call for different fixes. I traced 888 errors back to the first faulty step and trained a classifier to tell those cases apart. I’m now exploring when a model should retry a calculation and when it should go back to an earlier step.</p>
+            <p>When a model gets a calculation wrong, did it use the wrong numbers or make a mistake with the right ones? I traced 888 errors to the first faulty step and trained a classifier on the model’s activations there. It distinguished these two kinds of errors with an AUROC of 0.82 on held-out problems.</p>
+            <p>I’m now testing whether the model can recover by revisiting the relevant information or retrying a step, and checking how often those interventions disrupt a solution that was already correct.</p>
             <details id="error-method">
               <summary>What I found in the error traces</summary>
               <p>I collected 4,480 solutions from Llama, Gemma, and Qwen on MATH-500, AMC12, AIME 2024, and Omni-MATH. I classified the first error in each audited solution as selecting the wrong information, making a local computation error, or choosing the wrong rule or plan.</p>
               <p>When a model solved a problem on one to seven of eight attempts, the errors split roughly evenly across the three categories. When it missed all eight attempts, planning and rule errors accounted for 49%.</p>
-              <p>Using late-layer activations at the first error, a classifier distinguished input-selection mistakes from computation mistakes with an AUROC of 0.82. I held out one problem at a time and accounted for step depth and how often the model solved the problem.</p>
+              <p>I evaluated the classifier on one held-out problem at a time, accounting for how far the model had progressed and how often it solved the problem. On digit tokens, the AUROC rose to 0.88.</p>
             </details>
           </article>
         </section>
@@ -750,7 +759,17 @@
           <article>
             <h3>Lahore University of Management Sciences</h3>
             <p class="meta">BSc in Electrical Engineering · Computer Science minor · Class of 2027</p>
-            <p>My graduate coursework spans machine learning, vision-language models, reinforcement learning, applied probability, and control.</p>
+            <h4>Selected graduate coursework</h4>
+            <ul class="coursework">
+              <li>Advanced Topics in Machine Learning</li>
+              <li>Deep Vision-Language Models</li>
+              <li>Dynamic Programming and Reinforcement Learning</li>
+              <li>Deep Learning</li>
+              <li>Applied Probability</li>
+              <li>Learning for Dynamics and Control</li>
+              <li>AI on Edge Devices</li>
+              <li>Internet of Things</li>
+            </ul>
           </article>
           <article>
             <h3>AI on Edge Devices</h3>
