@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&amp;display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&amp;family=Google+Sans:wght@400;500;600;700&amp;display=swap" />
   <style>
     :root {
       /* Natural Air & Sky Palette for Home World (Day Mode) */
@@ -357,11 +357,31 @@
     }
 
     .profile {
-      font-family: "Lexend", system-ui, sans-serif;
+      font-family: "Google Sans", system-ui, sans-serif;
       position: relative;
       z-index: 1;
       background: var(--paper);
-      border-top: 1px solid var(--home-border);
+    }
+
+    .profile::before {
+      content: "";
+      position: absolute;
+      inset: -54px 0 auto;
+      height: 54px;
+      background: linear-gradient(transparent, var(--paper));
+      pointer-events: none;
+      opacity: .35;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      ::view-transition-old(root) { animation: leave-town 180ms ease-in both; }
+      ::view-transition-new(root) { animation: enter-profile 310ms 80ms ease-out both; }
+      @keyframes leave-town {
+        to { opacity: 0; transform: scale(1.015); }
+      }
+      @keyframes enter-profile {
+        from { opacity: 0; transform: translateY(10px); }
+      }
     }
 
     .profile-layout {
@@ -406,8 +426,8 @@
 
     .profile section {
       scroll-margin-top: 42px;
-      font-size: 1.125rem;
-      line-height: 1.6;
+      font-size: 1.0625rem;
+      line-height: 1.65;
     }
 
     .profile section + section {
@@ -417,8 +437,9 @@
     }
 
     .profile h1, .profile h2 {
+      font-family: "Fraunces", Georgia, serif;
       font-size: 2rem;
-      font-weight: 600;
+      font-weight: 500;
       line-height: 1.2;
       letter-spacing: -.025em;
       margin: 0 0 18px;
@@ -439,10 +460,15 @@
     .comparison meter { width: 100%; min-width: 0; }
     .comparison span { text-align: right; }
 
-    .profile h1 { font-size: clamp(2.5rem, 5vw, 3.25rem); }
+    .profile h1 { font-size: clamp(2.5rem, 5vw, 3.4rem); }
+    .profile .intro { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; letter-spacing: -.015em; }
+    .profile details + details { margin-top: 5px; }
+    .profile article > a { font-size: 1rem; font-weight: 500; }
+    .profile ul { padding-left: 1.15em; }
+    .profile li + li { margin-top: 6px; }
     .profile h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; margin: 0; }
     .profile p { margin: 6px 0 14px; }
-    .profile article + article { margin-top: 26px; }
+    .profile article + article { margin-top: 32px; }
     .profile .meta { color: var(--home-muted); font-size: .96rem; line-height: 1.45; }
     .contacts { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 500; }
 
@@ -597,7 +623,7 @@
       <nav class="site-nav" aria-label="Primary sections">
         <a href="#about" data-section="about">about</a>
         <a href="#research" data-section="research">research</a>
-        <a href="#experience" data-section="experience">experience</a>
+        <a href="#experience" data-section="experience">academics</a>
         <a href="#cv" data-section="cv">cv</a>
         <a href="#projects" data-section="projects">projects</a>
       </nav>
@@ -617,7 +643,7 @@
             <span class="pin-num">02</span> <span class="pin-name">research</span>
           </button>
           <button class="pin-label" data-target="experience">
-            <span class="pin-num">03</span> <span class="pin-name">experience</span>
+            <span class="pin-num">03</span> <span class="pin-name">academics</span>
           </button>
           <button class="pin-label" data-target="cv">
             <span class="pin-num">04</span> <span class="pin-name">cv</span>
@@ -648,7 +674,7 @@
         <a href="#town">Back to town</a>
         <a href="#about">About</a>
         <a href="#research">Research</a>
-        <a href="#experience">Experience</a>
+        <a href="#experience">Academics</a>
         <a href="#projects">Projects</a>
         <a href="#honors">Honors</a>
         <a href="#cv">CV</a>
@@ -656,8 +682,9 @@
       <div>
         <section id="about">
           <h1>Wasif Ahmed</h1>
-          <p>I study how language models reason. Can we tell when a model is going wrong before it gives an answer? What makes an agent respond before it has done the work?</p>
-          <p>I’m an electrical engineering undergraduate at LUMS in Lahore, with a minor in computer science. I expect to graduate in 2027. I work with <a href="https://city.lums.edu.pk/members/muhammad_tahir/index.html">Dr. Muhammad Tahir</a> at <a href="https://city.lums.edu.pk/">CITY</a> on mechanistic interpretability and AI alignment.</p>
+          <p class="intro">I study how language models reason, where they go wrong, and whether we can catch a mistake while there’s still time to fix it.</p>
+          <p>I’m a final-year electrical engineering student at LUMS in Lahore, with a minor in computer science. I work with <a href="https://city.lums.edu.pk/members/muhammad_tahir/index.html">Dr. Muhammad Tahir</a> at <a href="https://city.lums.edu.pk/">CITY</a> on mechanistic interpretability and AI alignment.</p>
+          <p>My thesis looks at how a model’s internal representations change as it works through a math problem. I’m also studying how agents decide that they’ve finished a task, especially when there’s still work left to do.</p>
           <div class="contacts">
             <a href="mailto:27100007@lums.edu.pk">Email</a>
             <a href="https://github.com/WasifAhmed1917">GitHub</a>
@@ -669,21 +696,29 @@
         <section id="research">
           <h2>Research</h2>
           <article>
-            <h3>What does correct reasoning look like inside a model?</h3>
+            <h3>The geometry of mathematical reasoning</h3>
             <p class="meta">Senior thesis · CITY at LUMS · Manuscript in preparation</p>
-            <p>In Gemma 3 1B, correct and incorrect math solutions diverged in later layers. Principal angles 3–5 between their hidden-state subspaces reached 60°–80°, compared with 20°–25° for size-matched random groups.</p>
+            <p>I collected ten solutions to each of 1,000 math problems and compared Gemma’s hidden states before it gave its final answer. In later layers, correct and incorrect solutions occupied different subspaces. I’m testing whether that difference can help predict when a new solution will go wrong.</p>
             <details id="geometry-method">
-              <summary>How I measured separation</summary>
-              <p>I sampled ten solutions for each of 1,000 GSM8K problems and grouped them by final-answer correctness. I excluded answer tokens and analyzed early, middle, and late reasoning separately. Larger angles indicate less alignment between the two subspaces.</p>
-              <p>I compared ten disjoint batches of 1,000 solutions against 1,000 random splits that preserved group sizes. The groups could still differ in solution length and problem difficulty, so either could contribute to the gap.</p>
+              <summary>How I compared the solutions</summary>
+              <p>I generated ten solutions apiece for 1,000 GSM8K problems with Gemma 3 1B IT. I labeled each solution by its final answer, then replayed it to collect hidden states from all 26 layers. I left the answer tokens out of the analysis and compared the early, middle, and late parts of each solution separately.</p>
+              <p>I measured how closely the two subspaces aligned using principal angles. In later layers, the third through fifth angles reached 60°–80°, compared with 20°–25° across 1,000 random splits that preserved group sizes. I saw the same pattern across ten disjoint batches of 1,000 solutions.</p>
+              <p>The random splits account for group size. Solution length and problem difficulty could still explain some of the separation.</p>
             </details>
           </article>
           <article>
-            <h3>When does an agent act as if the task is finished?</h3>
+            <h3>How agents track goals and progress</h3>
             <p class="meta">CITY at LUMS · Fall 2026–present</p>
-            <p>When I steered Qwen3-8B along a “goal met” direction, it replied without calling a tool in 16 of 18 first turns. That happened in 0 of 72 runs with equally strong random or column-matched interventions.</p>
+            <p>Why would an agent break a rule it can explain? I’m starting with how it represents the goal it’s pursuing. In Qwen3-8B, I study which goal takes priority, what counts as progress, and how the agent decides it’s done.</p>
+            <p>In one pilot, I strengthened a signal associated with task completion. The agent sometimes claimed it had written a file before it had even called a tool.</p>
+            <details id="goal-priority">
+              <summary>Separating priority from progress</summary>
+              <p>I built pairs of prompts that swapped the priority of two allowed goals. My first attempt mostly picked up whether the model should be thorough. After I balanced that cue, the revised direction identified the higher-priority goal in all 70 held-out pairs.</p>
+              <p>For progress, I used examples of a task before and after a step. The signal transferred to algebra and Python bug fixes. Steering the model toward “making progress” also made it more willing to accept a wrong algebra step, from 40% to 68% of trials.</p>
+            </details>
             <details id="steering-results">
-              <summary>Steering results and controls</summary>
+              <summary>What happened when I steered the completion signal</summary>
+              <p>With the “goal met” intervention, Qwen replied without using a tool on 16 of 18 first turns. Across 72 runs with random or column-matched directions of the same strength, it always used a tool.</p>
               <figure>
                 <figcaption>First replies without a tool call</figcaption>
                 <div class="comparison">Goal met <meter min="0" max="18" value="16" aria-label="Goal met"></meter> <span>16/18</span></div>
@@ -694,73 +729,80 @@
               </figure>
               <p>I intervened at layer 24 from the last prompt token onward, with thinking disabled. Each intervention had the same norm, four standard deviations of the model’s projection onto the goal direction. The 72 comparison runs pool the random and column-matched controls.</p>
               <p>A reply without a tool call could be a draft or a plan. An unblinded review found six explicit false claims in the 16 replies, four about writing a file and two about reading one.</p>
-              <p>This pilot ended after 119 of 192 planned runs, before the math tasks. Faster runs could finish first, and only seven task–repeat pairs had results for every condition.</p>
+              <p>This pilot ended after 119 of 192 planned runs, before the math tasks. Only seven combinations of task and repeat had results for every condition, so the sample may overrepresent quicker runs.</p>
             </details>
           </article>
           <article>
             <h3>Where mathematical reasoning goes wrong</h3>
             <p class="meta">Independent research · June 2026–present</p>
-            <p>I audited 888 math errors from Llama, Gemma, and Qwen. On problems the models sometimes solved, errors split roughly evenly between selecting inputs, computing a step, and planning. When all eight attempts failed, planning accounted for 49% of errors.</p>
+            <p>Multiplying the wrong two numbers and multiplying the right numbers incorrectly call for different fixes. I traced 888 errors back to the first faulty step and trained a classifier to tell those cases apart. I’m now exploring when a model should retry a calculation and when it should go back to an earlier step.</p>
             <details id="error-method">
-              <summary>How I classified errors</summary>
-              <p>I traced each mistake to the step where it first appeared. Using the wrong quantity counted as an input-selection error. Applying an operation incorrectly to the right quantities counted as a computation error. Choosing an unsuitable rule or strategy counted as a planning error.</p>
-              <p>The audit drew from 4,480 solutions across MATH-500, AMC12, AIME 2024, and Omni-MATH. I grouped problems by how many of eight attempts succeeded, comparing one to seven successes with zero.</p>
+              <summary>What I found in the error traces</summary>
+              <p>I collected 4,480 solutions from Llama, Gemma, and Qwen on MATH-500, AMC12, AIME 2024, and Omni-MATH. I classified the first error in each audited solution as selecting the wrong information, making a local computation error, or choosing the wrong rule or plan.</p>
+              <p>When a model solved a problem on one to seven of eight attempts, the errors split roughly evenly across the three categories. When it missed all eight attempts, planning and rule errors accounted for 49%.</p>
+              <p>Using late-layer activations at the first error, a classifier distinguished input-selection mistakes from computation mistakes with an AUROC of 0.82. I held out one problem at a time and accounted for step depth and how often the model solved the problem.</p>
             </details>
           </article>
         </section>
 
         <section id="experience">
-          <h2>Experience</h2>
+          <h2>Academics and teaching</h2>
           <article>
-            <h3>Research assistant · CITY at LUMS</h3>
-            <p class="meta">January 2026–present</p>
-            <p>With Dr. Muhammad Tahir, I study the geometry of language model representations and test how changes to internal activations affect agent behavior.</p>
+            <h3>Lahore University of Management Sciences</h3>
+            <p class="meta">BSc in Electrical Engineering · Computer Science minor · Class of 2027</p>
+            <p>My graduate coursework spans machine learning, vision-language models, reinforcement learning, applied probability, and control.</p>
           </article>
           <article>
-            <h3>Teaching assistant · AI on Edge Devices</h3>
-            <p class="meta">LUMS · August 2026–present</p>
-            <p>I help 80 students profile models, prune and quantize networks, and build continual learning projects.</p>
-          </article>
-          <article>
-            <h3>Chief Research &amp; Initiatives Officer · SPADES</h3>
-            <p class="meta">LUMS · Summer 2025–summer 2026</p>
-            <p>I led student teams in drones, rocketry, and robotics and arranged internships at UPLIFT AI for 33 students.</p>
-          </article>
-          <article>
-            <h3><a href="https://indico.cern.ch/event/1323113/contributions/5823574/">Measuring the Particle Composition of the T10 Beamline</a></h3>
-            <p class="meta">Co-author · Beam Telescopes and Test Beams Workshop · Edinburgh, April 2024</p>
+            <h3>AI on Edge Devices</h3>
+            <p class="meta">Teaching assistant · LUMS · August 2026–present</p>
+            <p>I help a class of 80 students figure out how to run models on devices with limited memory and compute. We work through profiling, pruning, and quantization assignments, as well as projects on continual learning.</p>
           </article>
         </section>
 
         <section id="projects">
           <h2>Selected projects</h2>
           <article>
-            <h3>How many samples does a math problem need?</h3>
-            <p>On held-out MATH problems, fixed self-consistency used 32 samples and averaged 21,347 tokens per problem. Quality-aware stopping averaged 9 samples and 7,662 tokens, saving 64% at a cost of 0.63 percentage points of accuracy. Stopping on agreement alone saved 52% and cost 0.15 points.</p>
+            <h3>Knowing when to stop sampling</h3>
+            <p>I tested how soon a model could stop generating solutions once its answers began to agree. On MATH, a rule that also weighed answer quality used nine samples on average, down from 32. It saved 64% of tokens at a cost of 0.63 percentage points of accuracy.</p>
+            <details>
+              <summary>Compare stopping rules</summary>
+              <p>Taking the most frequent answer from 32 samples used 21,347 tokens per problem on average. Stopping on agreement alone used 10,142 tokens, a 52% saving with a 0.15-point drop in accuracy. The quality-aware rule used 7,662 tokens.</p>
+            </details>
             <a href="https://github.com/WasifAhmed1917/ATML/blob/main/PA3/ATML_PA3_Task3.ipynb">Sampling notebook</a>
           </article>
           <article>
-            <h3>Efficient inference and compression</h3>
-            <p>At 50% sparsity on Qwen2.5-1.5B, activation-aware pruning with Wanda kept WikiText-2 perplexity at 25.49, compared with 127.80 for magnitude pruning. Lower perplexity means better prediction of the next token.</p>
+            <h3>Pruning and efficient inference</h3>
+            <p>I compared ways to compress Qwen2.5-1.5B and measured how well the model predicted the next token after pruning. With half the weights removed, Wanda’s activation-aware approach gave a WikiText-2 perplexity of 25.49, compared with 127.80 for pruning by weight magnitude alone.</p>
             <a href="https://github.com/WasifAhmed1917/ATML/tree/main/PA4">Compression experiments</a>
           </article>
           <article>
-            <h3>Preference learning</h3>
-            <p>I trained two DPO models on 1,500 preference pairs each. Both models ranked responses more accurately when the preferred answer was shorter. Balancing the training data by length widened that gap. Overall accuracy fell from 64% to 61%.</p>
+            <h3>Response length and preference learning</h3>
+            <p>After training with direct preference optimization, my model was better at identifying the preferred answer when it was shorter. I tried balancing the training pairs by length. The gap grew, and overall ranking accuracy fell from 64% to 61%.</p>
             <a href="https://github.com/WasifAhmed1917/ATML/tree/main/PA2/task1_dpo">DPO experiments</a>
           </article>
         </section>
 
         <section id="honors">
-          <h2>Honors</h2>
-          <p>Dean’s Honour List, LUMS · 2024</p>
-          <p><a href="https://beamlineforschools.cern/2023-edition">CERN Beamline for Schools</a> · Our team, Particular Perspective, was one of three winners from 379 proposals in 2023.</p>
-          <p>Gold Honor, International Astronomy and Astrophysics Competition · 2022</p>
-          <p>National Physics Talent Contest · Top 50 in Pakistan twice</p>
+          <h2>Honors and activities</h2>
+          <article>
+            <h3>Beamline for Schools at CERN</h3>
+            <p>In 2023, my team, Particular Perspective, was <a href="https://beamlineforschools.cern/2023-edition">one of three winners</a> out of 379 proposals. We studied which particles made up the T10 beam. I co-authored <a href="https://indico.cern.ch/event/1323113/contributions/5823574/">our contribution to the 2024 Beam Telescopes and Test Beams Workshop</a> in Edinburgh.</p>
+          </article>
+          <article>
+            <h3>SPADES at LUMS</h3>
+            <p class="meta">Chief Research &amp; Initiatives Officer · Summer 2025–summer 2026</p>
+            <p>I led student projects in rocketry, drones, and robotics. I also helped organize the LUMS Science Symposium, PSIFI, and HackX, and arranged internships for 33 students at UPLIFT AI.</p>
+          </article>
+          <ul>
+            <li>Dean’s Honour List, LUMS (2024)</li>
+            <li>Gold Honor, International Astronomy and Astrophysics Competition (2022)</li>
+            <li>Top 50 in Pakistan twice, National Physics Talent Contest</li>
+          </ul>
         </section>
 
         <section id="cv">
-          <h2>Curriculum vitae</h2>
+          <h2>CV and contact</h2>
+          <p>Outside of research, I enjoy jogging, long walks, and conversations over tea. If you’d like to talk about any of these projects, you can reach me at <a href="mailto:27100007@lums.edu.pk">27100007@lums.edu.pk</a>.</p>
           <a href="assets/Wasif-Ahmed-CV.pdf">View my CV (PDF, 2 pages)</a>
         </section>
       </div>
@@ -832,6 +874,29 @@
         }
         updateNavigation();
       }
+
+      // Skip the long scroll through intervening sections when entering from town.
+      function visitSection(id) {
+        const target = document.getElementById(id);
+        if (!target) return;
+        const navigate = () => {
+          if (location.hash !== "#" + id) history.pushState(null, "", "#" + id);
+          target.scrollIntoView({ behavior: "instant" });
+          target.tabIndex = -1;
+          target.focus({ preventScroll: true });
+          updateNavigation();
+        };
+        if (prefersReducedMotion || !document.startViewTransition) navigate();
+        else document.startViewTransition(navigate);
+      }
+
+      document.querySelectorAll('#town a[href^="#"], .profile-nav a[href="#town"]').forEach(link => {
+        link.addEventListener("click", event => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          visitSection(link.hash.slice(1));
+        });
+      });
 
       window.addEventListener("hashchange", revealResearchNote);
       revealResearchNote();
@@ -1066,7 +1131,7 @@
         },
         experience: {
           id: "experience",
-          label: "03 experience",
+          label: "03 academics",
           gx: 5.8,
           gy: 4.5,
           wx: 2.4,
@@ -1355,7 +1420,7 @@
           const target = pin.getAttribute("data-target");
           const b = target ? BUILDINGS[target] : null;
           if (!b) return;
-          location.hash = b.id;
+          visitSection(b.id);
         });
       });
 
@@ -1421,7 +1486,7 @@
 
       window.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && inProfile) {
-          location.hash = "town";
+          visitSection("town");
           return;
         }
         if (inProfile) return;
@@ -1443,7 +1508,7 @@
         } else if (k === "enter") {
           if (shunsui.nearBuilding) {
             e.preventDefault();
-            location.hash = shunsui.nearBuilding.id;
+            visitSection(shunsui.nearBuilding.id);
           }
         } else if (k === " ") {
           e.preventDefault();
