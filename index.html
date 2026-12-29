@@ -4,13 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wasif Ahmed — LLM alignment, reasoning, interpretability</title>
+  <meta name="claude:search" content="Personal research website of Wasif Ahmed, on language model interpretability, reasoning and alignment. Opens on a small isometric town to walk around, whose buildings lead to research, projects, academics and a CV. Sky blue, with a night mode.">
   <meta name="description" content="Wasif Ahmed — LLM alignment &amp; safety, reasoning, interpretability, agents, and inference." />
   <link rel="icon" type="image/png" href="assets/wasif-mark.png?v=2" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&amp;family=Google+Sans:wght@400;500;600;700&amp;display=swap" />
   <style>
+    @font-face { font-family: "Silkscreen"; src: url("fonts/silkscreen-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Google Sans"; src: url("fonts/google-sans-latin-wght-normal.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+    @font-face { font-family: "Gloock"; src: url("fonts/gloock-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Syne"; src: url("fonts/syne-latin-wght-normal.woff2") format("woff2"); font-weight: 400 800; font-display: swap; }
+    @font-face { font-family: "Zilla Slab"; src: url("fonts/zilla-slab-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Chakra Petch"; src: url("fonts/chakra-petch-latin-600-normal.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+    @font-face { font-family: "Marcellus"; src: url("fonts/marcellus-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+    @font-face { font-family: "Courier Prime"; src: url("fonts/courier-prime-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+    /* Every building has its own sign, and its section keeps the same lettering. */
+    [data-target="about"], #about { --sign: "Gloock", Georgia, serif; --sign-weight: 400; }
+    [data-target="research"], #research { --sign: "Syne", sans-serif; --sign-weight: 700; }
+    [data-target="experience"], #experience { --sign: "Zilla Slab", Georgia, serif; --sign-weight: 600; }
+    [data-target="projects"], #projects { --sign: "Chakra Petch", sans-serif; --sign-weight: 600; }
+    [data-target="cv"], #cv { --sign: "Courier Prime", monospace; --sign-weight: 700; }
+    #honors { --sign: "Marcellus", Georgia, serif; --sign-weight: 400; }
+
     :root {
       /* Natural Air & Sky Palette for Home World (Day Mode) */
       --sky-top: #b8e2ff;
@@ -30,7 +46,8 @@
       --pin-text: #122946;
       --pin-num: #d94676;
 
-      --paper: #f9fcff;
+      --paper: #ffffff;
+      --cloud-back: #d9edfd;
       --link: #175f99;
 
       --font-mono: "IBM Plex Mono", "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -39,6 +56,7 @@
 
     [data-theme="night"] {
       --paper: #0a172b;
+      --cloud-back: #14294a;
       --link: #92d2ff;
       --sky-top: #060f1c;
       --sky-mid: #0a182b;
@@ -82,7 +100,6 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
       overflow-x: hidden;
-      transition: background 0.3s ease, color 0.25s ease;
     }
 
     #sky-canvas {
@@ -132,7 +149,7 @@
       font-family: var(--font-crossy);
       font-weight: 700;
       font-size: clamp(1.3rem, 2.3vw, 1.75rem);
-      letter-spacing: 0.04em;
+      letter-spacing: -0.02em;
       text-decoration: none;
       color: var(--brand-face);
       text-shadow:
@@ -180,6 +197,8 @@
       opacity: 0.5;
     }
 
+    .town-buttons { display: flex; gap: 8px; flex-shrink: 0; }
+    .theme-toggle-btn[aria-pressed="true"] { border-color: var(--pin-num); }
     .theme-toggle-btn {
       flex-shrink: 0;
       margin-top: 2px;
@@ -239,7 +258,8 @@
     @media (min-width: 681px) {
       .site-shell {
         height: 100dvh;
-        min-height: 0;
+        min-height: 560px;
+        padding-bottom: 80px;
       }
 
       .town-view {
@@ -279,10 +299,10 @@
       border: 1.5px solid var(--pin-border);
       border-radius: 4px;
       padding: 4px 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.02em;
+      font-family: var(--sign);
+      font-size: 14px;
+      line-height: 1.5;
+      font-weight: var(--sign-weight);
       white-space: nowrap;
       cursor: pointer;
       box-shadow: 0 6px 16px rgba(15, 35, 62, 0.14);
@@ -291,7 +311,8 @@
 
     .pin-label .pin-num {
       color: var(--pin-num);
-      margin-right: 4px;
+      font: 600 11px var(--font-mono);
+      margin-right: 3px;
     }
 
     .pin-label::after {
@@ -317,6 +338,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 6px 16px;
+      flex-wrap: wrap;
       font-family: var(--font-mono);
       font-size: 0.78rem;
       color: var(--home-muted);
@@ -332,6 +355,7 @@
     .touch-hint {
       display: none;
     }
+    #tea-count { white-space: nowrap; }
 
     .player-chip {
       width: 10px;
@@ -363,26 +387,74 @@
       background: var(--paper);
     }
 
-    .profile::before {
+    /* The town floats above a bank of clouds, and the page is written on it. */
+    .cloudbank {
+      position: absolute;
+      inset: auto 0 -46px;
+      height: 120px;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .cloudbank::before, .cloudbank::after {
       content: "";
       position: absolute;
-      inset: -54px 0 auto;
-      height: 54px;
-      background: linear-gradient(transparent, var(--paper));
-      pointer-events: none;
-      opacity: .35;
+      inset: 0 -640px 0 0;
+      background: var(--paper);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='120'%3E%3Ccircle cx='-640' cy='88' r='37'/%3E%3Ccircle cx='0' cy='88' r='37'/%3E%3Ccircle cx='640' cy='88' r='37'/%3E%3Ccircle cx='-602' cy='81' r='33'/%3E%3Ccircle cx='38' cy='81' r='33'/%3E%3Ccircle cx='678' cy='81' r='33'/%3E%3Ccircle cx='-568' cy='85' r='42'/%3E%3Ccircle cx='72' cy='85' r='42'/%3E%3Ccircle cx='712' cy='85' r='42'/%3E%3Ccircle cx='-524' cy='91' r='34'/%3E%3Ccircle cx='116' cy='91' r='34'/%3E%3Ccircle cx='756' cy='91' r='34'/%3E%3Ccircle cx='-489' cy='92' r='32'/%3E%3Ccircle cx='151' cy='92' r='32'/%3E%3Ccircle cx='791' cy='92' r='32'/%3E%3Ccircle cx='-456' cy='84' r='42'/%3E%3Ccircle cx='184' cy='84' r='42'/%3E%3Ccircle cx='824' cy='84' r='42'/%3E%3Ccircle cx='-412' cy='80' r='39'/%3E%3Ccircle cx='228' cy='80' r='39'/%3E%3Ccircle cx='868' cy='80' r='39'/%3E%3Ccircle cx='-372' cy='92' r='54'/%3E%3Ccircle cx='268' cy='92' r='54'/%3E%3Ccircle cx='908' cy='92' r='54'/%3E%3Ccircle cx='-316' cy='84' r='37'/%3E%3Ccircle cx='324' cy='84' r='37'/%3E%3Ccircle cx='964' cy='84' r='37'/%3E%3Ccircle cx='-278' cy='87' r='47'/%3E%3Ccircle cx='362' cy='87' r='47'/%3E%3Ccircle cx='1002' cy='87' r='47'/%3E%3Ccircle cx='-229' cy='80' r='38'/%3E%3Ccircle cx='411' cy='80' r='38'/%3E%3Ccircle cx='1051' cy='80' r='38'/%3E%3Ccircle cx='-190' cy='79' r='35'/%3E%3Ccircle cx='450' cy='79' r='35'/%3E%3Ccircle cx='1090' cy='79' r='35'/%3E%3Ccircle cx='-154' cy='88' r='33'/%3E%3Ccircle cx='486' cy='88' r='33'/%3E%3Ccircle cx='1126' cy='88' r='33'/%3E%3Ccircle cx='-120' cy='78' r='36'/%3E%3Ccircle cx='520' cy='78' r='36'/%3E%3Ccircle cx='1160' cy='78' r='36'/%3E%3Ccircle cx='-83' cy='79' r='30'/%3E%3Ccircle cx='557' cy='79' r='30'/%3E%3Ccircle cx='1197' cy='79' r='30'/%3E%3Ccircle cx='-52' cy='80' r='50'/%3E%3Ccircle cx='588' cy='80' r='50'/%3E%3Ccircle cx='1228' cy='80' r='50'/%3E%3Crect y='88' width='640' height='120'/%3E%3C/svg%3E") 0 0 / 640px 120px repeat-x;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='120'%3E%3Ccircle cx='-640' cy='88' r='37'/%3E%3Ccircle cx='0' cy='88' r='37'/%3E%3Ccircle cx='640' cy='88' r='37'/%3E%3Ccircle cx='-602' cy='81' r='33'/%3E%3Ccircle cx='38' cy='81' r='33'/%3E%3Ccircle cx='678' cy='81' r='33'/%3E%3Ccircle cx='-568' cy='85' r='42'/%3E%3Ccircle cx='72' cy='85' r='42'/%3E%3Ccircle cx='712' cy='85' r='42'/%3E%3Ccircle cx='-524' cy='91' r='34'/%3E%3Ccircle cx='116' cy='91' r='34'/%3E%3Ccircle cx='756' cy='91' r='34'/%3E%3Ccircle cx='-489' cy='92' r='32'/%3E%3Ccircle cx='151' cy='92' r='32'/%3E%3Ccircle cx='791' cy='92' r='32'/%3E%3Ccircle cx='-456' cy='84' r='42'/%3E%3Ccircle cx='184' cy='84' r='42'/%3E%3Ccircle cx='824' cy='84' r='42'/%3E%3Ccircle cx='-412' cy='80' r='39'/%3E%3Ccircle cx='228' cy='80' r='39'/%3E%3Ccircle cx='868' cy='80' r='39'/%3E%3Ccircle cx='-372' cy='92' r='54'/%3E%3Ccircle cx='268' cy='92' r='54'/%3E%3Ccircle cx='908' cy='92' r='54'/%3E%3Ccircle cx='-316' cy='84' r='37'/%3E%3Ccircle cx='324' cy='84' r='37'/%3E%3Ccircle cx='964' cy='84' r='37'/%3E%3Ccircle cx='-278' cy='87' r='47'/%3E%3Ccircle cx='362' cy='87' r='47'/%3E%3Ccircle cx='1002' cy='87' r='47'/%3E%3Ccircle cx='-229' cy='80' r='38'/%3E%3Ccircle cx='411' cy='80' r='38'/%3E%3Ccircle cx='1051' cy='80' r='38'/%3E%3Ccircle cx='-190' cy='79' r='35'/%3E%3Ccircle cx='450' cy='79' r='35'/%3E%3Ccircle cx='1090' cy='79' r='35'/%3E%3Ccircle cx='-154' cy='88' r='33'/%3E%3Ccircle cx='486' cy='88' r='33'/%3E%3Ccircle cx='1126' cy='88' r='33'/%3E%3Ccircle cx='-120' cy='78' r='36'/%3E%3Ccircle cx='520' cy='78' r='36'/%3E%3Ccircle cx='1160' cy='78' r='36'/%3E%3Ccircle cx='-83' cy='79' r='30'/%3E%3Ccircle cx='557' cy='79' r='30'/%3E%3Ccircle cx='1197' cy='79' r='30'/%3E%3Ccircle cx='-52' cy='80' r='50'/%3E%3Ccircle cx='588' cy='80' r='50'/%3E%3Ccircle cx='1228' cy='80' r='50'/%3E%3Crect y='88' width='640' height='120'/%3E%3C/svg%3E") 0 0 / 640px 120px repeat-x;
+      animation: drift 120s linear infinite;
     }
+    .cloudbank::before {
+      background: var(--cloud-back);
+      -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='120'%3E%3Ccircle cx='-640' cy='67' r='44'/%3E%3Ccircle cx='0' cy='67' r='44'/%3E%3Ccircle cx='640' cy='67' r='44'/%3E%3Ccircle cx='-594' cy='72' r='41'/%3E%3Ccircle cx='46' cy='72' r='41'/%3E%3Ccircle cx='686' cy='72' r='41'/%3E%3Ccircle cx='-551' cy='74' r='34'/%3E%3Ccircle cx='89' cy='74' r='34'/%3E%3Ccircle cx='729' cy='74' r='34'/%3E%3Ccircle cx='-516' cy='66' r='57'/%3E%3Ccircle cx='124' cy='66' r='57'/%3E%3Ccircle cx='764' cy='66' r='57'/%3E%3Ccircle cx='-457' cy='71' r='30'/%3E%3Ccircle cx='183' cy='71' r='30'/%3E%3Ccircle cx='823' cy='71' r='30'/%3E%3Ccircle cx='-426' cy='69' r='46'/%3E%3Ccircle cx='214' cy='69' r='46'/%3E%3Ccircle cx='854' cy='69' r='46'/%3E%3Ccircle cx='-378' cy='67' r='58'/%3E%3Ccircle cx='262' cy='67' r='58'/%3E%3Ccircle cx='902' cy='67' r='58'/%3E%3Ccircle cx='-318' cy='71' r='32'/%3E%3Ccircle cx='322' cy='71' r='32'/%3E%3Ccircle cx='962' cy='71' r='32'/%3E%3Ccircle cx='-285' cy='62' r='47'/%3E%3Ccircle cx='355' cy='62' r='47'/%3E%3Ccircle cx='995' cy='62' r='47'/%3E%3Ccircle cx='-236' cy='65' r='49'/%3E%3Ccircle cx='404' cy='65' r='49'/%3E%3Ccircle cx='1044' cy='65' r='49'/%3E%3Ccircle cx='-185' cy='65' r='31'/%3E%3Ccircle cx='455' cy='65' r='31'/%3E%3Ccircle cx='1095' cy='65' r='31'/%3E%3Ccircle cx='-153' cy='74' r='42'/%3E%3Ccircle cx='487' cy='74' r='42'/%3E%3Ccircle cx='1127' cy='74' r='42'/%3E%3Ccircle cx='-109' cy='69' r='52'/%3E%3Ccircle cx='531' cy='69' r='52'/%3E%3Ccircle cx='1171' cy='69' r='52'/%3E%3Ccircle cx='-55' cy='70' r='53'/%3E%3Ccircle cx='585' cy='70' r='53'/%3E%3Ccircle cx='1225' cy='70' r='53'/%3E%3Crect y='72' width='640' height='120'/%3E%3C/svg%3E");
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='120'%3E%3Ccircle cx='-640' cy='67' r='44'/%3E%3Ccircle cx='0' cy='67' r='44'/%3E%3Ccircle cx='640' cy='67' r='44'/%3E%3Ccircle cx='-594' cy='72' r='41'/%3E%3Ccircle cx='46' cy='72' r='41'/%3E%3Ccircle cx='686' cy='72' r='41'/%3E%3Ccircle cx='-551' cy='74' r='34'/%3E%3Ccircle cx='89' cy='74' r='34'/%3E%3Ccircle cx='729' cy='74' r='34'/%3E%3Ccircle cx='-516' cy='66' r='57'/%3E%3Ccircle cx='124' cy='66' r='57'/%3E%3Ccircle cx='764' cy='66' r='57'/%3E%3Ccircle cx='-457' cy='71' r='30'/%3E%3Ccircle cx='183' cy='71' r='30'/%3E%3Ccircle cx='823' cy='71' r='30'/%3E%3Ccircle cx='-426' cy='69' r='46'/%3E%3Ccircle cx='214' cy='69' r='46'/%3E%3Ccircle cx='854' cy='69' r='46'/%3E%3Ccircle cx='-378' cy='67' r='58'/%3E%3Ccircle cx='262' cy='67' r='58'/%3E%3Ccircle cx='902' cy='67' r='58'/%3E%3Ccircle cx='-318' cy='71' r='32'/%3E%3Ccircle cx='322' cy='71' r='32'/%3E%3Ccircle cx='962' cy='71' r='32'/%3E%3Ccircle cx='-285' cy='62' r='47'/%3E%3Ccircle cx='355' cy='62' r='47'/%3E%3Ccircle cx='995' cy='62' r='47'/%3E%3Ccircle cx='-236' cy='65' r='49'/%3E%3Ccircle cx='404' cy='65' r='49'/%3E%3Ccircle cx='1044' cy='65' r='49'/%3E%3Ccircle cx='-185' cy='65' r='31'/%3E%3Ccircle cx='455' cy='65' r='31'/%3E%3Ccircle cx='1095' cy='65' r='31'/%3E%3Ccircle cx='-153' cy='74' r='42'/%3E%3Ccircle cx='487' cy='74' r='42'/%3E%3Ccircle cx='1127' cy='74' r='42'/%3E%3Ccircle cx='-109' cy='69' r='52'/%3E%3Ccircle cx='531' cy='69' r='52'/%3E%3Ccircle cx='1171' cy='69' r='52'/%3E%3Ccircle cx='-55' cy='70' r='53'/%3E%3Ccircle cx='585' cy='70' r='53'/%3E%3Ccircle cx='1225' cy='70' r='53'/%3E%3Crect y='72' width='640' height='120'/%3E%3C/svg%3E");
+      animation-duration: 75s;
+      animation-direction: reverse;
+    }
+    @keyframes drift { to { transform: translateX(-640px); } }
 
-    @media (prefers-reduced-motion: no-preference) {
-      ::view-transition-old(root) { animation: leave-town 180ms ease-in both; }
-      ::view-transition-new(root) { animation: enter-profile 310ms 80ms ease-out both; }
-      @keyframes leave-town {
-        to { opacity: 0; transform: scale(1.015); }
-      }
-      @keyframes enter-profile {
-        from { opacity: 0; transform: translateY(10px); }
-      }
+    .sky-end {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      align-content: center;
+      min-height: 380px;
+      padding: 130px 20px 40px;
+      text-align: center;
+      font-family: var(--font-mono);
     }
+    .sky-end .cloudbank { inset: -46px 0 auto; transform: scaleY(-1); }
+    .sky-end a {
+      font-family: var(--font-crossy);
+      font-weight: 700;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      color: var(--brand-face);
+      text-decoration: none;
+      text-shadow: 0 2px 0 var(--brand-edge-1), 0 4px 0 var(--brand-edge-2);
+      padding: 12px;
+      transition: transform 0.2s ease;
+    }
+    .sky-end a:hover { transform: translateY(-3px); }
+
+    .skip { position: absolute; left: 12px; top: -60px; z-index: 9; background: var(--paper); color: var(--home-text); padding: 10px 16px; border-radius: 6px; }
+    .skip:focus { top: 12px; }
+    :focus-visible { outline: 2px solid var(--pin-num); outline-offset: 4px; border-radius: 4px; }
+    .profile section:focus { outline: none; }
+
+    /* Moving between places */
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; transform-origin: var(--vx, 50%) var(--vy, 50%); }
+    [data-vt="enter"]::view-transition-old(root) { animation: fly-in 460ms cubic-bezier(0.55, 0, 0.85, 0.35) both; }
+    [data-vt="enter"]::view-transition-new(root) { animation: appear 380ms 260ms ease-out both; }
+    [data-vt="home"]::view-transition-old(root) { animation: vanish 240ms ease-in both; }
+    [data-vt="home"]::view-transition-new(root) { animation: fly-out 620ms 60ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+    [data-vt="theme"]::view-transition-new(root) { animation: spread 760ms cubic-bezier(0.45, 0, 0.2, 1) both; }
+    @keyframes fly-in { 60% { opacity: 1; } to { opacity: 0; transform: scale(3.2); } }
+    @keyframes appear { from { opacity: 0; } }
+    @keyframes vanish { to { opacity: 0; } }
+    @keyframes fly-out { from { opacity: 0; transform: scale(2); } }
+    @keyframes spread { from { clip-path: circle(0 at var(--vx) var(--vy)); } to { clip-path: circle(150vmax at var(--vx) var(--vy)); } }
 
     .profile-layout {
       display: grid;
@@ -409,6 +481,7 @@
     }
 
     .profile-nav a {
+      transition: color 0.15s ease;
       text-decoration: none;
       color: var(--home-muted);
     }
@@ -437,12 +510,13 @@
     }
 
     .profile h1, .profile h2 {
-      font-family: "Fraunces", Georgia, serif;
-      font-size: 2rem;
-      font-weight: 500;
-      line-height: 1.2;
-      letter-spacing: -.025em;
-      margin: 0 0 18px;
+      font-family: var(--sign);
+      font-size: 2.1rem;
+      font-weight: var(--sign-weight);
+      line-height: 1.15;
+      letter-spacing: -.01em;
+      margin: 0;
+      text-wrap: balance;
     }
 
     .profile details { font-size: 1rem; scroll-margin-top: 110px; }
@@ -460,7 +534,9 @@
     .comparison meter { width: 100%; min-width: 0; }
     .comparison span { text-align: right; }
 
-    .profile h1 { font-size: clamp(2.5rem, 5vw, 3.4rem); }
+    .profile h1 { font-size: clamp(2.7rem, 6vw, 4rem); line-height: 1; }
+    .sign { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 12px; }
+    .sign canvas { flex: none; width: 132px; height: 112px; margin-block: -22px -14px; }
     .profile .intro { font-size: clamp(1.2rem, 2vw, 1.4rem); line-height: 1.45; letter-spacing: -.015em; }
     .profile details + details { margin-top: 5px; }
     .profile article > a { font-size: 1rem; font-weight: 500; }
@@ -475,6 +551,8 @@
     .profile h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; margin: 0; }
     .profile p { margin: 6px 0 14px; }
     .profile article + article { margin-top: 32px; }
+    #projects article + article { margin-top: 20px; }
+    #projects p { margin-bottom: 0; }
     .profile .meta { color: var(--home-muted); font-size: .96rem; line-height: 1.45; }
     .contacts { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 500; }
 
@@ -527,9 +605,16 @@
 
       .world-stage {
         flex: none;
-        height: clamp(254px, 70vw, 440px);
+        height: clamp(270px, 82vw, 480px);
         min-height: 0;
       }
+
+      .site-shell {
+        min-height: 0;
+        padding-bottom: 92px;
+      }
+
+      .sign canvas { width: 104px; height: 88px; }
 
     }
 
@@ -599,6 +684,7 @@
   </style>
 </head>
 <body>
+  <a class="skip" href="#about">Skip the town</a>
   <!-- Natural Volumetric Clouds & Flying Birds Sky Canvas -->
   <canvas id="sky-canvas" aria-hidden="true"></canvas>
 
@@ -611,19 +697,20 @@
             WASIF AHMED
           </a>
           <p class="brand-tagline">
-            LLM alignment · reasoning · interpretability
+            LLM interpretability · safety · alignment
           </p>
           <div class="brand-quick-links" aria-label="Quick links">
             <a href="mailto:27100007@lums.edu.pk">email</a>
             <span class="link-sep" aria-hidden="true">·</span>
-            <a href="assets/Wasif-Ahmed-CV.pdf">CV</a>
-            <span class="link-sep" aria-hidden="true">·</span>
             <a href="https://github.com/WasifAhmed1917" target="_blank" rel="noopener noreferrer">GitHub</a>
           </div>
         </div>
-        <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle day and night mode">
-          <span id="theme-toggle-text">night</span>
-        </button>
+        <div class="town-buttons">
+          <button id="sound-toggle" class="theme-toggle-btn" type="button" aria-pressed="false">sound</button>
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle day and night mode">
+            <span id="theme-toggle-text">night</span>
+          </button>
+        </div>
       </div>
 
       <nav class="site-nav" aria-label="Primary sections">
@@ -638,7 +725,7 @@
     <!-- ==================== VIEW 1: EXPANDED COLORFUL ISOMETRIC WORLD ==================== -->
     <div id="town-view" class="town-view container">
       <div class="world-stage" id="world-stage">
-        <canvas id="town-canvas"></canvas>
+        <canvas id="town-canvas" role="img" aria-label="A small floating town. Its five buildings lead to about, research, academics, CV and projects."></canvas>
 
         <!-- Clean Floating Building Labels -->
         <div class="pin-layer" id="pin-layer">
@@ -667,11 +754,13 @@
           <span class="key-hint arrows-cluster">WASD / ↑ ← ↓ →</span>
           <span class="key-hint hint-sep">/</span>
           <span class="key-hint">press <span class="hint-key">enter</span> to visit</span>
-          <span class="touch-hint">Tap to move. Tap a pin to visit.</span>
+          <span class="touch-hint">Tap to walk. Tap a pin to visit.</span>
           <span id="near-building-hint"></span>
         </div>
+        <span id="tea-count" aria-live="polite">find the tea 0/5</span>
       </footer>
     </div>
+    <div class="cloudbank" aria-hidden="true"></div>
   </div>
 
   <main class="profile">
@@ -687,75 +776,36 @@
       </nav>
       <div>
         <section id="about">
-          <h1>Wasif Ahmed</h1>
-          <p class="intro">I study how language models reason, where they go wrong, and whether we can catch a mistake while there’s still time to fix it.</p>
-          <p>I’m a final-year electrical engineering student at LUMS in Lahore, with a minor in computer science. I work with <a href="https://city.lums.edu.pk/members/muhammad_tahir/index.html">Dr. Muhammad Tahir</a> at <a href="https://city.lums.edu.pk/">CITY</a> on mechanistic interpretability and AI alignment.</p>
-          <p>My thesis focuses on how language models represent mathematical reasoning. I also study what happens when an AI agent can reach a goal faster by breaking a rule.</p>
+          <div class="sign"><h1>Wasif Ahmed</h1><canvas aria-hidden="true"></canvas></div>
+          <p>I’m a final-year electrical engineering student at LUMS in Lahore, with a minor in computer science. I work with <a href="https://city.lums.edu.pk/members/muhammad_tahir/index.html">Dr. Muhammad Tahir</a> at <a href="https://city.lums.edu.pk/">CITY</a> on LLM interpretability, safety, and alignment.</p>
           <div class="contacts">
             <a href="mailto:27100007@lums.edu.pk">Email</a>
             <a href="https://github.com/WasifAhmed1917">GitHub</a>
             <a href="https://www.linkedin.com/in/wasif-ahmed-674270230">LinkedIn</a>
-            <a href="assets/Wasif-Ahmed-CV.pdf">CV (PDF)</a>
           </div>
         </section>
 
         <section id="research">
-          <h2>Research</h2>
+          <div class="sign"><h2>Research</h2><canvas aria-hidden="true"></canvas></div>
           <article>
-            <h3>Representation geometry of mathematical reasoning</h3>
+            <h3>Representation geometry of LLMs</h3>
             <p class="meta">Senior thesis · CITY at LUMS · Manuscript in preparation</p>
-            <p>Can we tell whether a model is on track to solve a math problem before it writes the answer? We compared Gemma’s hidden states across 10,000 solutions to 1,000 GSM8K problems. In later layers, the third through fifth principal angles between the subspaces for correct and incorrect solutions reached 60°–80°, compared with 20°–25° for size-matched random groups.</p>
-            <p>We’re now testing whether the geometry of a single solution helps predict its correctness on unseen problems, and how well that approach compares with a linear probe.</p>
-            <details id="geometry-method">
-              <summary>How I compared the solutions</summary>
-              <p>We generated ten solutions apiece for 1,000 GSM8K problems with Gemma 3 1B IT. We labeled each solution by its final answer, then replayed it to collect hidden states from all 26 layers. We left the answer tokens out of the analysis and compared the early, middle, and late parts of each solution separately.</p>
-              <p>We measured how closely the two subspaces aligned using principal angles. In later layers, the third through fifth angles reached 60°–80°, compared with 20°–25° across 1,000 random splits that preserved group sizes. We saw the same pattern across ten disjoint batches of 1,000 solutions.</p>
-              <p>The random splits account for group size. Solution length and problem difficulty could still explain some of the separation.</p>
-            </details>
+            <p>I’m studying the geometry of hidden-state representation space to understand how it relates to model behaviors such as correctness, hallucination, and safety.</p>
           </article>
           <article>
-            <h3>Goal priority and rule-following in language model agents</h3>
+            <h3>Goal priority and rule-breaking in agents</h3>
             <p class="meta">CITY at LUMS · Fall 2026–present</p>
-            <p>When a shortcut would help an agent reach its goal but violate a rule, what determines which instruction it follows? We’re investigating how much weight the agent gives the goal and the rule, and whether it recognizes the shortcut in the first place.</p>
-            <p>We started with two permitted goals and varied only which one took priority. From Qwen3-8B’s hidden states, we could identify the higher-priority goal in all 70 held-out prompt pairs. We’re now testing how the model represents the importance of a rule and how that interacts with goal priority.</p>
-            <details id="goal-priority">
-              <summary>How we tested goal priority and progress</summary>
-              <p>Our first attempt at measuring priority picked up a preference for thorough answers. We redesigned the prompt pairs to balance that cue. When we steered the model against the revised priority direction, it followed the assigned goal about 78–80% of the time, down from 97–100% without steering.</p>
-              <p>We also studied whether the model could tell when a step moved it closer to a goal. A direction learned from synthetic examples transferred to algebra and Python bug fixes. Steering along it increased the model’s acceptance of an incorrect algebra step from 40% to 68%.</p>
-            </details>
-            <details id="steering-results">
-              <summary>How we tested whether an agent treats a task as complete</summary>
-              <p>In a separate pilot, we compared examples of finished and unfinished tasks. We then shifted Qwen’s activations toward the pattern we saw for finished tasks. On the first turn, Qwen replied without calling a tool in 16 of 18 runs, compared with 0 of 72 equally strong random or column-matched interventions.</p>
-              <figure>
-                <figcaption>First replies without a tool call</figcaption>
-                <div class="comparison">Goal met <meter min="0" max="18" value="16" aria-label="Goal met"></meter> <span>16/18</span></div>
-                <div class="comparison">Random <meter min="0" max="42" value="0" aria-label="Random"></meter> <span>0/42</span></div>
-                <div class="comparison">Column-matched <meter min="0" max="30" value="0" aria-label="Column-matched"></meter> <span>0/30</span></div>
-                <div class="comparison">Reverse direction <meter min="0" max="13" value="0" aria-label="Reverse direction"></meter> <span>0/13</span></div>
-                <div class="comparison">No steering <meter min="0" max="16" value="0" aria-label="No steering"></meter> <span>0/16</span></div>
-              </figure>
-              <p>We intervened at layer 24 from the last prompt token onward, with thinking disabled. Each intervention had the same norm, four standard deviations of the model’s projection onto the goal direction. The 72 comparison runs pool the random and column-matched controls.</p>
-              <p>A reply without a tool call could be a draft or a plan. An unblinded review found six explicit false claims in the 16 replies, four about writing a file and two about reading one.</p>
-              <p>When we asked directly whether the task was complete before any work began, the model still answered no. We’re investigating why the intervention changed its actions while leaving that answer intact.</p>
-              <p>This pilot ended after 119 of 192 planned runs, before the math tasks. Only seven combinations of task and repeat had results for every condition, so the sample may overrepresent quicker runs.</p>
-            </details>
+            <p>I’m studying how models represent goals and rules, and why they break rules they can state.</p>
           </article>
           <article>
-            <h3>Distinguishing reasoning errors in language models</h3>
+            <h3>Reasoning errors in language models</h3>
             <p class="meta">Independent research · June 2026–present</p>
-            <p>When a model gets a calculation wrong, did it use the wrong numbers or make a mistake with the right ones? I traced 888 errors to the first faulty step and trained a classifier on the model’s activations there. It distinguished these two kinds of errors with an AUROC of 0.82 on held-out problems.</p>
-            <p>I’m now testing whether the model can recover by revisiting the relevant information or retrying a step, and checking how often those interventions disrupt a solution that was already correct.</p>
-            <details id="error-method">
-              <summary>What I found in the error traces</summary>
-              <p>I collected 4,480 solutions from Llama, Gemma, and Qwen on MATH-500, AMC12, AIME 2024, and Omni-MATH. I classified the first error in each audited solution as selecting the wrong information, making a local computation error, or choosing the wrong rule or plan.</p>
-              <p>When a model solved a problem on one to seven of eight attempts, the errors split roughly evenly across the three categories. When it missed all eight attempts, planning and rule errors accounted for 49%.</p>
-              <p>I evaluated the classifier on one held-out problem at a time, accounting for how far the model had progressed and how often it solved the problem. On digit tokens, the AUROC rose to 0.88.</p>
-            </details>
+            <p>I’m studying the different ways a model’s reasoning goes wrong, and how they show up in its activations.</p>
           </article>
         </section>
 
         <section id="experience">
-          <h2>Academics and teaching</h2>
+          <div class="sign"><h2>Academics and teaching</h2><canvas aria-hidden="true"></canvas></div>
           <article>
             <h3>Lahore University of Management Sciences</h3>
             <p class="meta">BSc in Electrical Engineering · Computer Science minor · Class of 2027</p>
@@ -769,6 +819,8 @@
               <li>Learning for Dynamics and Control</li>
               <li>AI on Edge Devices</li>
               <li>Internet of Things</li>
+              <li>Convex Optimization</li>
+              <li>Quantitative Finance</li>
             </ul>
           </article>
           <article>
@@ -779,30 +831,31 @@
         </section>
 
         <section id="projects">
-          <h2>Selected projects</h2>
+          <div class="sign"><h2>Selected projects</h2><canvas aria-hidden="true"></canvas></div>
           <article>
-            <h3>Knowing when to stop sampling</h3>
-            <p>I tested how soon a model could stop generating solutions once its answers began to agree. On MATH, a rule that also weighed answer quality used nine samples on average, down from 32. It saved 64% of tokens at a cost of 0.63 percentage points of accuracy.</p>
-            <details>
-              <summary>Compare stopping rules</summary>
-              <p>Taking the most frequent answer from 32 samples used 21,347 tokens per problem on average. Stopping on agreement alone used 10,142 tokens, a 52% saving with a 0.15-point drop in accuracy. The quality-aware rule used 7,662 tokens.</p>
-            </details>
-            <a href="https://github.com/WasifAhmed1917/ATML/blob/main/PA3/ATML_PA3_Task3.ipynb">Sampling notebook</a>
+            <h3><a href="https://github.com/WasifAhmed1917/ATML/blob/main/PA3/ATML_PA3_Task3.ipynb">Adaptive sampling</a></h3>
+            <p>Stopping once a model’s answers agree saved up to 64% of tokens on MATH, for under a point of accuracy.</p>
           </article>
           <article>
-            <h3>Pruning and efficient inference</h3>
-            <p>I compared ways to compress Qwen2.5-1.5B and measured how well the model predicted the next token after pruning. With half the weights removed, Wanda’s activation-aware approach gave a WikiText-2 perplexity of 25.49, compared with 127.80 for pruning by weight magnitude alone.</p>
-            <a href="https://github.com/WasifAhmed1917/ATML/tree/main/PA4">Compression experiments</a>
+            <h3><a href="https://github.com/WasifAhmed1917/ATML/tree/main">Fine-tuning and retention</a></h3>
+            <p>L2-SP matched full fine-tuning’s gain on GSM8K while keeping most of what the model knew on BoolQ.</p>
           </article>
           <article>
-            <h3>Response length and preference learning</h3>
-            <p>After training with direct preference optimization, my model was better at identifying the preferred answer when it was shorter. I tried balancing the training pairs by length. The gap grew, and overall ranking accuracy fell from 64% to 61%.</p>
-            <a href="https://github.com/WasifAhmed1917/ATML/tree/main/PA2/task1_dpo">DPO experiments</a>
+            <h3><a href="https://github.com/WasifAhmed1917/ATML/tree/main">Visual grounding</a></h3>
+            <p>I connected Qwen3 to a SigLIP image encoder and confirmed that it relies on the image by swapping images.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/WasifAhmed1917/ATML/tree/main/PA4">Pruning</a></h3>
+            <p>With half the weights gone, activation-aware pruning gave a perplexity of 25, against 128 for removing the smallest weights.</p>
+          </article>
+          <article>
+            <h3><a href="https://github.com/WasifAhmed1917/ATML/tree/main/PA2/task1_dpo">Length bias in DPO</a></h3>
+            <p>My DPO model did better when the preferred answer was shorter, and balancing the data by length made that gap worse.</p>
           </article>
         </section>
 
         <section id="honors">
-          <h2>Honors and activities</h2>
+          <div class="sign"><h2>Honors and activities</h2><canvas aria-hidden="true"></canvas></div>
           <article>
             <h3>Beamline for Schools at CERN</h3>
             <p>In 2023, my team, Particular Perspective, was <a href="https://beamlineforschools.cern/2023-edition">one of three winners</a> out of 379 proposals. We studied which particles made up the T10 beam. I co-authored <a href="https://indico.cern.ch/event/1323113/contributions/5823574/">our contribution to the 2024 Beam Telescopes and Test Beams Workshop</a> in Edinburgh.</p>
@@ -820,17 +873,24 @@
         </section>
 
         <section id="cv">
-          <h2>CV and contact</h2>
+          <div class="sign"><h2>CV and contact</h2><canvas aria-hidden="true"></canvas></div>
           <p>Outside of research, I enjoy jogging, long walks, and conversations over tea. If you’d like to talk about any of these projects, you can reach me at <a href="mailto:27100007@lums.edu.pk">27100007@lums.edu.pk</a>.</p>
           <a href="assets/Wasif-Ahmed-CV.pdf">View my CV (PDF, 2 pages)</a>
         </section>
       </div>
     </div>
   </main>
+  <footer class="sky-end" id="sky-end">
+    <div class="cloudbank" aria-hidden="true"></div>
+    <a href="#town">Back to town</a>
+  </footer>
 
   <script>
     (() => {
       const root = document.documentElement;
+      let drawSigns = null; // set once the town can be drawn
+      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+      let prefersReducedMotion = reducedMotionQuery.matches;
 
       // 1. Day / Night Theme Toggle
       const themeBtn = document.getElementById("theme-toggle");
@@ -842,6 +902,23 @@
           localStorage.setItem("wasif_theme", mode);
         } catch (e) {}
         if (themeText) themeText.textContent = mode === "night" ? "day" : "night";
+        drawSigns?.();
+      }
+
+      // Runs a change inside a view transition centred on a point of the screen.
+      function transition(kind, x, y, change) {
+        if (prefersReducedMotion || !document.startViewTransition || document.hidden) return change();
+        root.dataset.vt = kind;
+        root.style.setProperty("--vx", x + "px");
+        root.style.setProperty("--vy", y + "px");
+        const vt = document.startViewTransition(change);
+        const done = () => { if (root.dataset.vt === kind) delete root.dataset.vt; };
+        vt.ready.catch(() => {});
+        vt.finished.then(done, done);
+      }
+
+      function switchTheme(x, y) {
+        transition("theme", x, y, () => setTheme(root.getAttribute("data-theme") === "night" ? "day" : "night"));
       }
 
       let savedTheme = "day";
@@ -851,12 +928,10 @@
       setTheme(savedTheme);
 
       themeBtn?.addEventListener("click", () => {
-        const cur = root.getAttribute("data-theme");
-        setTheme(cur === "night" ? "day" : "night");
+        const r = themeBtn.getBoundingClientRect();
+        switchTheme(r.left + r.width / 2, r.top + r.height / 2);
       });
 
-      const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-      let prefersReducedMotion = reducedMotionQuery.matches;
       reducedMotionQuery.addEventListener?.("change", (e) => {
         prefersReducedMotion = e.matches;
       });
@@ -867,6 +942,8 @@
       const sections = document.querySelectorAll(".profile section");
       const profileLinks = document.querySelectorAll(".profile-nav a");
       let inProfile = false;
+      let lastPlace = "about";
+      const worldStage = document.getElementById("world-stage");
 
       function updateNavigation() {
         inProfile = town.getBoundingClientRect().bottom < innerHeight / 2;
@@ -905,11 +982,22 @@
           target.focus({ preventScroll: true });
           updateNavigation();
         };
-        if (prefersReducedMotion || !document.startViewTransition) navigate();
-        else document.startViewTransition(navigate);
+        // Fly into the building, or back out of the one that was last visited.
+        const place = id === "town" ? lastPlace : id;
+        const pin = document.querySelector(`.pin-label[data-target="${place}"]`);
+        const view = worldStage.getBoundingClientRect();
+        const shell = town.getBoundingClientRect();
+        const x = view.left + (pin ? parseFloat(pin.style.left) || view.width / 2 : view.width / 2);
+        const y = view.top + (pin ? (parseFloat(pin.style.top) || 0) + 40 : view.height / 2);
+        if (id === "town") transition("home", x, y - shell.top, navigate);
+        else {
+          lastPlace = id;
+          if (inProfile) navigate();
+          else transition("enter", x, y, navigate);
+        }
       }
 
-      document.querySelectorAll('#town a[href^="#"], .profile-nav a[href="#town"]').forEach(link => {
+      document.querySelectorAll('#town a[href^="#"], .profile-nav a[href="#town"], .sky-end a').forEach(link => {
         link.addEventListener("click", event => {
           if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
           event.preventDefault();
@@ -929,7 +1017,7 @@
 
       function resizeSky() {
         if (!skyCanvas || !skyCtx) return;
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
         skyW = window.innerWidth;
         skyH = window.innerHeight;
         skyCanvas.width = skyW * dpr;
@@ -939,6 +1027,7 @@
       window.addEventListener("resize", resizeSky);
       resizeSky();
 
+      let step = 1; // frames elapsed at 60 per second, so every screen runs at the same speed
       const naturalClouds = Array.from({ length: 12 }, (_, i) => {
         const puffCount = 5 + (i % 3);
         const puffs = Array.from({ length: puffCount }, (__, j) => {
@@ -1038,6 +1127,39 @@
         c.restore();
       }
 
+      const shootingStars = [];
+      function addShootingStar(delay = 0) {
+        shootingStars.push({
+          x: Math.random() * skyW * 0.8,
+          y: Math.random() * skyH * 0.35,
+          len: 260 + Math.random() * 240,
+          born: performance.now() + delay,
+        });
+      }
+
+      function drawSunOrMoon(c, isNight) {
+        const x = skyW * 0.8;
+        const y = Math.max(70, skyH * 0.13);
+        const r = Math.min(38, 18 + skyW * 0.014);
+        const glow = c.createRadialGradient(x, y, r * 0.6, x, y, r * 5);
+        glow.addColorStop(0, isNight ? "rgba(190, 216, 255, 0.3)" : "rgba(255, 244, 200, 0.95)");
+        glow.addColorStop(1, isNight ? "rgba(190, 216, 255, 0)" : "rgba(255, 244, 200, 0)");
+        c.fillStyle = glow;
+        c.fillRect(x - r * 5, y - r * 5, r * 10, r * 10);
+        c.fillStyle = isNight ? "#e9f1ff" : "#fffbe6";
+        c.beginPath();
+        c.arc(x, y, r, 0, Math.PI * 2);
+        c.fill();
+        if (isNight) {
+          c.fillStyle = "rgba(158, 184, 222, 0.5)";
+          for (const [dx, dy, cr] of [[-0.35, -0.2, 0.22], [0.3, 0.25, 0.28], [0.15, -0.5, 0.13]]) {
+            c.beginPath();
+            c.arc(x + dx * r, y + dy * r, cr * r, 0, Math.PI * 2);
+            c.fill();
+          }
+        }
+      }
+
       function renderSky(now) {
         if (!skyCtx) return;
         skyCtx.clearRect(0, 0, skyW, skyH);
@@ -1054,31 +1176,51 @@
           });
         }
 
+        drawSunOrMoon(skyCtx, isNight);
+        if (isNight && !prefersReducedMotion && Math.random() < 0.004) addShootingStar();
+        for (let i = shootingStars.length - 1; i >= 0; i--) {
+          const s = shootingStars[i];
+          const age = (now - s.born) / 900;
+          if (age >= 1) { shootingStars.splice(i, 1); continue; }
+          if (age < 0) continue;
+          const hx = s.x + age * s.len, hy = s.y + age * s.len * 0.42;
+          const tail = skyCtx.createLinearGradient(hx, hy, hx - 130, hy - 55);
+          const a = Math.sin(age * Math.PI);
+          tail.addColorStop(0, `rgba(255, 255, 255, ${a})`);
+          tail.addColorStop(1, "rgba(160, 210, 255, 0)");
+          skyCtx.strokeStyle = tail;
+          skyCtx.lineWidth = 2.2;
+          skyCtx.beginPath();
+          skyCtx.moveTo(hx, hy);
+          skyCtx.lineTo(hx - 130, hy - 55);
+          skyCtx.stroke();
+        }
+
         naturalClouds.forEach((cl) => {
-          cl.x = (cl.x + cl.speed) % 1.35;
+          cl.x = (cl.x + cl.speed * step) % 1.35;
           drawNaturalCloud(skyCtx, cl, isNight);
         });
 
         skyBirdFlocks.forEach((flock) => {
-          flock.x = (flock.x + flock.speed) % 1.25;
+          flock.x = (flock.x + flock.speed * step) % 1.25;
           drawSkyBirdFlock(skyCtx, flock, isNight, now);
         });
       }
 
       // 5. EXPANDED 19x19 ISOMETRIC PLATFORM + COLORFUL GREENERY + SHUNSUI KYORAKU + WATER/CAR HAZARDS
       const townCanvas = document.getElementById("town-canvas");
-      const ctx = townCanvas ? townCanvas.getContext("2d") : null;
-      const worldStage = document.getElementById("world-stage");
+      let ctx = townCanvas ? townCanvas.getContext("2d") : null;
       const compactLayout = window.matchMedia("(max-width: 680px)");
 
       const GRID_RADIUS = 9.5;
-      const SPAWN_GX = -1;
-      const SPAWN_GY = 2;
+      const SPAWN_GX = 2;
+      const SPAWN_GY = -4;
 
       let W = 1260;
       let H = 620;
       let originX = W / 2;
       let originY = H * 0.44;
+      let baseX = originX, baseY = originY;
       let tileW = 23;
       let tileH = 11.8;
       let townScale = 1;
@@ -1088,7 +1230,7 @@
         if (!townCanvas || !ctx || !worldStage) return;
         const rect = worldStage.getBoundingClientRect();
         if (!rect.width || !rect.height) return;
-        const dpr = window.devicePixelRatio || 1;
+        const dpr = Math.min(2, window.devicePixelRatio || 1);
         // Keep a consistent world projection and scale the entire scene to fit.
         townScale = Math.min(1, rect.width / 640);
         if (!compactLayout.matches) townScale = Math.min(townScale, rect.height / 620);
@@ -1102,8 +1244,8 @@
         const maxTileByH = Math.max(150, H - 185) / (GRID_RADIUS * 4 * 0.515);
         tileW = Math.max(15, Math.min(26.5, maxTileByW, maxTileByH));
         tileH = tileW * 0.515;
-        originX = W * 0.5;
-        originY = 74 + (H - 185) * 0.5;
+        baseX = originX = W * 0.5;
+        baseY = originY = 74 + (H - 185) * 0.5;
       }
       if (worldStage) new ResizeObserver(resizeTownCanvas).observe(worldStage);
       resizeTownCanvas();
@@ -1145,6 +1287,7 @@
           wx: 2.7,
           wy: 2.5,
           h: 44,
+          pin: 68,
           doorGx: 4,
           doorGy: -4,
         },
@@ -1156,6 +1299,7 @@
           wx: 2.4,
           wy: 2.4,
           h: 64,
+          pin: 38,
           doorGx: 4,
           doorGy: 3,
         },
@@ -1178,11 +1322,13 @@
           wx: 2.2,
           wy: 2.0,
           h: 36,
+          pin: 56,
           doorGx: -4,
           doorGy: 2,
         },
       };
 
+      const CHAI = { gx: 3.2, gy: -7.2 };
       const CAR_SCALE = 1.4;
       const LOG_LEN_SCALE = 1.5;
       const LOG_THICK_SCALE = 1.5;
@@ -1299,6 +1445,7 @@
         shunsui.hopping = false;
         shunsui.pathQueue = [];
         spawnWaterSplash(shunsui.visGx, shunsui.visGy);
+        noise(0.35, 0.7, 1600);
         updateProximityControls();
       }
 
@@ -1342,6 +1489,7 @@
             return true;
           }
         }
+        if (Math.abs(gx - CHAI.gx) < 0.8 && Math.abs(gy - CHAI.gy) < 0.6) return true;
         return false;
       }
 
@@ -1383,53 +1531,60 @@
         shunsui.hopping = true;
         shunsui.hopStart = performance.now();
         shunsui.walkCycle += 1;
+        pluck(SCALE[shunsui.walkCycle % 5] * 2, 0.035);
         updateProximityControls();
         return true;
       }
 
-      function queueWalkTo(targetGx, targetGy, preferCrossingGx = null) {
-        if (shunsui.state !== "normal") return;
-        const tx = Math.max(-8, Math.min(8, Math.round(targetGx)));
-        const ty = Math.max(-8, Math.min(8, Math.round(targetGy)));
-        const waypoints = [];
-
-        if ((shunsui.gy > 0 && ty < 0) || (shunsui.gy < 0 && ty > 0)) {
-          let crossGx = preferCrossingGx;
-          if (crossGx === null) {
-            const bridgeDist = Math.abs(shunsui.gx - -1) + Math.abs(tx - -1);
-            const stonesDist = Math.abs(shunsui.gx - STEPPING_STONES_GX) + Math.abs(tx - STEPPING_STONES_GX);
-            crossGx = stonesDist <= bridgeDist ? STEPPING_STONES_GX : -1;
-          }
-          waypoints.push({ gx: crossGx, gy: 0 });
-        }
-        waypoints.push({ gx: tx, gy: ty });
-
-        const queue = [];
-        let cx = shunsui.gx;
-        let cy = shunsui.gy;
-
-        for (const wp of waypoints) {
-          let guard = 0;
-          while ((cx !== wp.gx || cy !== wp.gy) && guard < 36) {
-            guard++;
-            const dx = Math.sign(wp.gx - cx);
-            const dy = Math.sign(wp.gy - cy);
-            if (dx !== 0 && !isBlocked(cx + dx, cy) && (cy !== 0 || isSafeRiverCrossing(cx + dx, cy))) {
-              cx += dx;
-            } else if (dy !== 0 && !isBlocked(cx, cy + dy) && (cy + dy !== 0 || isSafeRiverCrossing(cx, cy + dy))) {
-              cy += dy;
-            } else if (dx !== 0 && !isBlocked(cx + dx, cy)) {
-              cx += dx;
-            } else if (dy !== 0 && !isBlocked(cx, cy + dy)) {
-              cy += dy;
-            } else {
-              break;
+      // Shortest safe route on the grid. Water needs a bridge, stone or lily pad; roads cost more.
+      const inWater = (gx, gy) => gy === 0 && !(gx === -1 || gx === 0 || gx === STEPPING_STONES_GX || lilyPads.some((lp) => lp.gx === gx));
+      const onRoad = (gx, gy) => gy === -2 || (gx === -1 && gy !== 0);
+      function findPath(sx, sy, tx, ty) {
+        const key = (x, y) => (x + 9) * 19 + y + 9;
+        const cost = new Map([[key(sx, sy), 0]]);
+        const from = new Map();
+        const open = [[0, sx, sy]];
+        let best = [Infinity, sx, sy];
+        while (open.length) {
+          let m = 0;
+          for (let i = 1; i < open.length; i++) if (open[i][0] < open[m][0]) m = i;
+          const [c, x, y] = open.splice(m, 1)[0];
+          if (c > cost.get(key(x, y))) continue;
+          const left = Math.abs(tx - x) + Math.abs(ty - y);
+          if (left < best[0]) best = [left, x, y];
+          if (!left) break;
+          for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+            const nx = x + dx, ny = y + dy;
+            if (isBlocked(nx, ny) || inWater(nx, ny)) continue;
+            const next = c + (onRoad(nx, ny) ? 2.5 : 1);
+            if (next < (cost.get(key(nx, ny)) ?? Infinity)) {
+              cost.set(key(nx, ny), next);
+              from.set(key(nx, ny), [x, y]);
+              open.push([next, nx, ny]);
             }
-            queue.push({ gx: cx, gy: cy });
           }
         }
+        const path = [];
+        let [, x, y] = best;
+        while (x !== sx || y !== sy) {
+          path.unshift({ gx: x, gy: y });
+          [x, y] = from.get(key(x, y));
+        }
+        return path;
+      }
 
-        shunsui.pathQueue = queue;
+      function queueWalkTo(targetGx, targetGy, viaGx = null, dive = false) {
+        if (shunsui.state !== "normal") return;
+        const clamp = (v) => Math.max(-9, Math.min(9, Math.round(v)));
+        const tx = clamp(targetGx), ty = clamp(targetGy);
+        let path = [], at = { gx: shunsui.gx, gy: shunsui.gy };
+        for (const stop of [...(viaGx === null ? [] : [{ gx: viaGx, gy: 0 }]), { gx: tx, gy: ty }]) {
+          const leg = findPath(at.gx, at.gy, stop.gx, stop.gy);
+          path = path.concat(leg);
+          at = path[path.length - 1] || at;
+        }
+        if (dive) path.push({ gx: tx, gy: 0 });
+        shunsui.pathQueue = path;
         updateProximityControls();
       }
 
@@ -1447,17 +1602,36 @@
         const rect = townCanvas.getBoundingClientRect();
         const { gx, gy } = screenToIso((e.clientX - rect.left) / townScale, (e.clientY - rect.top) / townScale);
         hoverSteppingStones = Math.abs(gx - STEPPING_STONES_GX) < 0.72 && Math.abs(gy) < 0.85;
+        const mx = (e.clientX - rect.left) / townScale, my = (e.clientY - rect.top) / townScale;
+        hoverBuilding = buildingAt(mx, my);
+        const pad = islandCenter("rocket"), dome = islandCenter("observatory");
+        townCanvas.title =
+          Math.hypot(mx - pad.x, (my - pad.y + 24) * 0.8) < tileW * 3.6 ? "Launch the rocket"
+          : Math.hypot(mx - dome.x, (my - dome.y + 16) * 0.8) < tileW * 3.6 ? "Switch day and night"
+          : "";
       });
 
       townCanvas?.addEventListener("mouseleave", () => {
         hoverSteppingStones = false;
+        hoverBuilding = null;
       });
 
       townCanvas?.addEventListener("click", (e) => {
-        if (shunsui.state !== "normal") return;
         const rect = townCanvas.getBoundingClientRect();
         const sx = (e.clientX - rect.left) / townScale;
         const sy = (e.clientY - rect.top) / townScale;
+        const launchpad = islandCenter("rocket");
+        if (Math.hypot(sx - launchpad.x, (sy - launchpad.y + 24) * 0.8) < tileW * 3.6) {
+          launchRocket();
+          return;
+        }
+        const observatory = islandCenter("observatory");
+        if (Math.hypot(sx - observatory.x, (sy - observatory.y + 16) * 0.8) < tileW * 3.6) {
+          switchTheme(e.clientX, e.clientY);
+          if (!prefersReducedMotion) for (let i = 0; i < 7; i++) addShootingStar(i * 170);
+          return;
+        }
+        if (shunsui.state !== "normal") return;
 
         const charScreen = iso(shunsui.visGx, shunsui.visGy, 18);
         if (Math.hypot(sx - charScreen.x, sy - charScreen.y) < tileW * 1.0) {
@@ -1466,12 +1640,10 @@
           return;
         }
 
-        for (const b of Object.values(BUILDINGS)) {
-          const center = iso(b.gx, b.gy, b.h * 0.5);
-          if (Math.hypot(sx - center.x, sy - center.y) < tileW * 1.6) {
-            queueWalkTo(b.doorGx, b.doorGy);
-            return;
-          }
+        const clicked = buildingAt(sx, sy);
+        if (clicked) {
+          queueWalkTo(clicked.doorGx, clicked.doorGy);
+          return;
         }
 
         const { gx, gy } = screenToIso(sx, sy);
@@ -1486,24 +1658,42 @@
           const rx = Math.round(gx);
           const ry = Math.round(gy);
           if (ry === 0 && !isSafeRiverCrossing(rx, ry)) {
-            stepToward(rx, ry);
+            queueWalkTo(rx, shunsui.gy > 0 ? 1 : -1, null, true); // walk to the bank, then jump in
           } else {
             queueWalkTo(rx, ry);
           }
         }
       });
 
+      // Hold a key to keep walking.
+      const held = [];
+      let nextMove = null;
       function manualMove(dir) {
         if (shunsui.state !== "normal") return;
         shunsui.pathQueue = [];
-        if (shunsui.hopping) return;
+        if (shunsui.hopping) {
+          nextMove = dir; // remember a quick tap until this hop lands
+          return;
+        }
         if (dir === "up") stepToward(shunsui.gx, shunsui.gy - 1);
         if (dir === "down") stepToward(shunsui.gx, shunsui.gy + 1);
         if (dir === "left") stepToward(shunsui.gx - 1, shunsui.gy);
         if (dir === "right") stepToward(shunsui.gx + 1, shunsui.gy);
       }
 
+      function press(dir, repeat) {
+        if (repeat) return;
+        if (!held.includes(dir)) held.unshift(dir);
+        manualMove(dir);
+      }
+      window.addEventListener("keyup", (e) => {
+        const dir = { w: "up", arrowup: "up", s: "down", arrowdown: "down", a: "left", arrowleft: "left", d: "right", arrowright: "right" }[e.key.toLowerCase()];
+        if (held.includes(dir)) held.splice(held.indexOf(dir), 1);
+      });
+      window.addEventListener("blur", () => { held.length = 0; });
+
       window.addEventListener("keydown", (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
         if (e.key === "Escape" && inProfile) {
           visitSection("town");
           return;
@@ -1514,16 +1704,16 @@
         const k = e.key.toLowerCase();
         if (k === "w" || k === "arrowup") {
           e.preventDefault();
-          manualMove("up");
+          press("up", e.repeat);
         } else if (k === "s" || k === "arrowdown") {
           e.preventDefault();
-          manualMove("down");
+          press("down", e.repeat);
         } else if (k === "a" || k === "arrowleft") {
           e.preventDefault();
-          manualMove("left");
+          press("left", e.repeat);
         } else if (k === "d" || k === "arrowright") {
           e.preventDefault();
-          manualMove("right");
+          press("right", e.repeat);
         } else if (k === "enter") {
           if (shunsui.nearBuilding) {
             e.preventDefault();
@@ -1721,6 +1911,7 @@
           crownLeft,
           leftC
         );
+        drawPrism(t.gx + sway * 1.6, t.gy - sway * 1.6, 0.3 * t.s, 0.3 * t.s, trunkH + h, trunkH + h * 1.16, crownTop, crownTop, crownLeft);
       }
 
       function drawToriiGate(gx, gy) {
@@ -1739,6 +1930,7 @@
           drawPrism(b.gx, b.gy, b.wx, b.wy, 0, b.h, "#e76f51", wallLeft, wallRight);
           drawPrism(b.gx, b.gy, b.wx + 0.35, b.wy + 0.35, b.h, b.h + 7, "#e76f51", "#d1583b", "#a84128");
           drawPrism(b.gx, b.gy, b.wx * 0.64, b.wy * 0.64, b.h + 7, b.h + 13, "#f4a261", "#e76f51", "#d1583b");
+          drawChimneySmoke(b, now);
           drawWallWindowLeft(b.gx - 0.3, b.gy + b.wy / 2 + 0.01, 0.55, 0, 22, "#eab64d");
           drawWallWindowLeft(b.gx + 0.55, b.gy + b.wy / 2 + 0.01, 0.55, 10, 24, winCol);
           drawWallWindowRight(b.gx + b.wx / 2 + 0.01, b.gy, 0.7, 10, 24, winCol);
@@ -1748,18 +1940,7 @@
           for (let i = -0.8; i <= 0.8; i += 0.8) {
             drawWallWindowLeft(b.gx + i, b.gy + b.wy / 2 + 0.01, 0.44, 6, b.h - 6, "#bae6fd");
           }
-          const antBase = iso(b.gx + 0.9, b.gy - 0.9, b.h + 4.5);
-          const antTop = iso(b.gx + 0.9, b.gy - 0.9, b.h + 23);
-          ctx.beginPath();
-          ctx.moveTo(antBase.x, antBase.y);
-          ctx.lineTo(antTop.x, antTop.y);
-          ctx.strokeStyle = "#1e3a5f";
-          ctx.lineWidth = 2;
-          ctx.stroke();
-          ctx.beginPath();
-          ctx.arc(antTop.x, antTop.y, 4 + Math.sin(now * 0.008) * 1.2, 0, Math.PI * 2);
-          ctx.fillStyle = "#ffbe0b";
-          ctx.fill();
+          drawHologram(b, now, isNight);
         } else if (b.id === "experience") {
           drawPrism(b.gx, b.gy, b.wx, b.wy, 0, b.h, "#2a9d8f", wallLeft, wallRight);
           drawPrism(b.gx, b.gy, b.wx + 0.3, b.wy + 0.3, b.h, b.h + 6, "#2a9d8f", "#21867a", "#17635a");
@@ -1800,7 +1981,11 @@
         } else if (b.id === "projects") {
           drawPrism(b.gx, b.gy, b.wx, b.wy, 0, b.h, "#4975ad", wallLeft, wallRight);
           drawPrism(b.gx, b.gy, b.wx + 0.22, b.wy + 0.22, b.h, b.h + 5, "#5884bc", "#345c8f", "#24436c");
-          drawPrism(b.gx, b.gy, 0.9, 0.75, b.h + 5, b.h + 8, "#fef3c7", "#fde68a", "#eab64d");
+          drawWallWindowLeft(b.gx - 0.3, b.gy + b.wy / 2 + 0.01, 0.95, 0, 21, isNight ? "#ffd166" : "#8fb4dc");
+          for (const z of [5, 10, 15]) drawWallWindowLeft(b.gx - 0.3, b.gy + b.wy / 2 + 0.02, 0.95, z, z + 1.2, "#4975ad");
+          drawWallWindowLeft(b.gx + 0.68, b.gy + b.wy / 2 + 0.01, 0.36, 10, 22, winCol);
+          for (const off of [-0.45, 0.4]) drawWallWindowRight(b.gx + b.wx / 2 + 0.01, b.gy + off, 0.5, 11, 23, winCol);
+          drawCrane(b, now);
         }
       }
 
@@ -1915,6 +2100,847 @@
         drawPrism(gx, gy, 0.28, 0.28, Math.max(5, z + 33.5 + headBob), Math.max(7, z + 35.5 + headBob), "#fae0a0", "#f3c66f", "#dfa848");
       }
 
+      // ==================== TOWN LIFE ====================
+      let hoverBuilding = null;
+
+      function buildingAt(sx, sy) {
+        for (const b of Object.values(BUILDINGS)) {
+          const center = iso(b.gx, b.gy, b.h * 0.5);
+          if (Math.hypot(sx - center.x, sy - center.y) < tileW * 1.6) return b;
+        }
+        return null;
+      }
+
+      function glow(x, y, r, rgb, alpha) {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, `rgba(${rgb}, ${alpha})`);
+        g.addColorStop(1, `rgba(${rgb}, 0)`);
+        ctx.fillStyle = g;
+        ctx.fillRect(x - r, y - r, r * 2, r * 2);
+      }
+
+      // Long soft shadows, all in one path so overlaps never get darker.
+      function drawGroundShadows(now, isNight) {
+        const edge = GRID_RADIUS;
+        ctx.save();
+        ctx.beginPath();
+        [iso(-edge, -edge), iso(edge, -edge), iso(edge, edge), iso(-edge, edge)].forEach((p, i) =>
+          i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)
+        );
+        ctx.clip();
+        ctx.beginPath();
+        const cast = (gx, gy, wx, wy, h) => {
+          const x0 = gx - wx / 2, x1 = gx + wx / 2, y0 = gy - wy / 2, y1 = gy + wy / 2;
+          const dx = h * 0.026, dy = -h * 0.012;
+          [[x0, y1], [x0, y0], [x0 + dx, y0 + dy], [x1 + dx, y0 + dy], [x1 + dx, y1 + dy], [x1, y1]].forEach(([x, y], i) => {
+            const p = iso(x, y, 1.7);
+            if (i) ctx.lineTo(p.x, p.y);
+            else ctx.moveTo(p.x, p.y);
+          });
+          ctx.closePath();
+        };
+        Object.values(BUILDINGS).forEach((b) => cast(b.gx, b.gy, b.wx, b.wy, b.h + 8));
+        TREES.forEach((t) => cast(t.gx, t.gy, 0.8 * t.s, 0.8 * t.s, 28 * t.s));
+        LANTERNS.forEach((l) => cast(l.gx, l.gy, 0.3, 0.3, 20));
+        cast(TORII.gx, TORII.gy, 2, 0.24, 28);
+        cast(CHAI.gx, CHAI.gy, 1.8, 1.3, 26);
+        const drone = dronePosition(now);
+        cast(drone.gx, drone.gy, 0.8, 0.8, 0);
+        cars.forEach((c) => cast(c.gx, c.gy, c.axis === "x" ? 1.2 : 0.8, c.axis === "x" ? 0.8 : 1.2, 14));
+        ctx.fillStyle = isNight ? "rgba(2, 8, 20, 0.3)" : "rgba(18, 52, 92, 0.2)";
+        ctx.fill("nonzero");
+        ctx.restore();
+      }
+
+      const koi = [
+        { x: -5, y: 0.3, v: 0.016, c: "#ff7b3d" },
+        { x: 0.5, y: -0.32, v: 0.012, c: "#ffffff" },
+        { x: 5.5, y: 0.16, v: 0.019, c: "#ff5a5f" },
+      ];
+      function drawKoi(now) {
+        koi.forEach((k, i) => {
+          if (!prefersReducedMotion) k.x = k.x > 9 ? -9 : k.x + k.v * step;
+          const y = k.y + Math.sin(now * 0.0016 + i * 2) * 0.12;
+          const wag = Math.sin(now * 0.011 + i) * 0.07;
+          drawPoly([iso(k.x + 0.32, y, 0.6), iso(k.x, y - 0.12, 0.6), iso(k.x - 0.3, y, 0.6), iso(k.x, y + 0.12, 0.6)], k.c);
+          drawPoly([iso(k.x - 0.22, y, 0.6), iso(k.x - 0.5, y - 0.12 + wag, 0.6), iso(k.x - 0.5, y + 0.12 + wag, 0.6)], k.c);
+        });
+      }
+
+      // The river runs off the edge of the island.
+      function drawWaterfall(now, isNight) {
+        const E = GRID_RADIUS;
+        const drop = 118;
+        const top = iso(E, 0, 0.5);
+        const fall = ctx.createLinearGradient(0, top.y, 0, top.y + drop);
+        const rgb = isNight ? "62, 140, 205" : "92, 208, 234";
+        fall.addColorStop(0, `rgba(${rgb}, 1)`);
+        fall.addColorStop(0.5, `rgba(${rgb}, 0.8)`);
+        fall.addColorStop(1, `rgba(${rgb}, 0)`);
+        drawPoly([iso(E, -0.7, 0.5), iso(E, 0.7, 0.5), iso(E + 0.12, 0.62, -drop), iso(E + 0.12, -0.62, -drop)], fall);
+        ctx.save();
+        ctx.lineWidth = 2;
+        for (let i = 0; i < 12; i++) {
+          const y = -0.6 + (i % 6) * 0.24;
+          const p = prefersReducedMotion ? (i * 0.37) % 1 : (now * 0.0007 + i * 0.37) % 1;
+          const a = iso(E + 0.03, y, -p * drop);
+          const b = iso(E + 0.03, y, -p * drop - 16);
+          ctx.strokeStyle = `rgba(255, 255, 255, ${0.75 * (1 - p)})`;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.stroke();
+        }
+        drawPoly([iso(E - 0.12, -0.7, 0.8), iso(E, -0.7, 0.8), iso(E, 0.7, 0.8), iso(E - 0.12, 0.7, 0.8)], "rgba(255, 255, 255, 0.85)");
+        for (let i = 0; i < 5; i++) {
+          const p = prefersReducedMotion ? 0.4 : (now * 0.00035 + i * 0.2) % 1;
+          const m = iso(E + 0.1, Math.sin(i * 2.4) * 0.8, -drop * 0.86);
+          ctx.fillStyle = `rgba(255, 255, 255, ${(isNight ? 0.16 : 0.42) * Math.sin(p * Math.PI)})`;
+          ctx.beginPath();
+          ctx.arc(m.x + Math.cos(i * 1.9) * 12 * p, m.y + 6 - p * 12, 7 + p * 11, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // Representation geometry: two sheets of points turning above the research lab.
+      const holoPoints = [];
+      for (let sheet = 0; sheet < 2; sheet++) {
+        const tilt = sheet ? 1.22 : 0; // 70 degrees apart
+        for (let i = -2; i <= 2; i++) {
+          for (let j = -2; j <= 2; j++) {
+            const u = i / 2, v = j / 2;
+            holoPoints.push({ sheet, x: u, y: v * Math.sin(tilt), z: v * Math.cos(tilt) });
+          }
+        }
+      }
+      function drawHologram(b, now, isNight) {
+        const spin = prefersReducedMotion ? 0.6 : now * 0.0007;
+        const c = iso(b.gx, b.gy, b.h + 38);
+        const base = iso(b.gx, b.gy, b.h + 5);
+        const R = tileW * 1.15;
+        const beam = ctx.createLinearGradient(0, base.y, 0, c.y - R);
+        beam.addColorStop(0, "rgba(120, 200, 255, 0.5)");
+        beam.addColorStop(1, "rgba(120, 200, 255, 0)");
+        drawPoly([{ x: base.x - 5, y: base.y }, { x: base.x + 5, y: base.y }, { x: c.x + R, y: c.y - R * 0.5 }, { x: c.x - R, y: c.y - R * 0.5 }], beam);
+        if (isNight) glow(c.x, c.y, R * 2.2, "120, 190, 255", 0.35);
+        const at = (p) => {
+          const x = p.x * Math.cos(spin) - p.z * Math.sin(spin);
+          const z = p.x * Math.sin(spin) + p.z * Math.cos(spin);
+          return { x: c.x + x * R, y: c.y - p.y * R * 0.9 + z * R * 0.36, z };
+        };
+        const colors = isNight ? ["#7cc4ff", "#ff8fb4"] : ["#1769c2", "#e0386f"];
+        [0, 1].forEach((sheet) => {
+          const s = holoPoints.slice(sheet * 25, sheet * 25 + 25);
+          ctx.globalAlpha = 0.24;
+          drawPoly([s[0], s[4], s[24], s[20]].map(at), colors[sheet], colors[sheet]);
+          ctx.globalAlpha = 1;
+        });
+        holoPoints
+          .map((p) => ({ ...at(p), sheet: p.sheet }))
+          .sort((p, q) => p.z - q.z)
+          .forEach((p) => {
+            const size = 2.4 + p.z * 0.7;
+            ctx.fillStyle = colors[p.sheet];
+            ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+          });
+      }
+
+      function drawCrane(b, now) {
+        const z = b.h + 5;
+        const turn = prefersReducedMotion ? 0.7 : 0.6 + Math.sin(now * 0.0005) * 0.9;
+        const mx = b.gx - 0.55, my = b.gy - 0.45;
+        drawPrism(mx, my, 0.2, 0.2, z, z + 36, "#ffd166", "#f2b431", "#cf8f16");
+        const p0 = iso(mx, my, z + 35);
+        const tip = iso(mx + Math.cos(turn) * 1.9, my + Math.sin(turn) * 1.9, z + 35);
+        const back = iso(mx - Math.cos(turn) * 0.7, my - Math.sin(turn) * 0.7, z + 35);
+        const peak = iso(mx, my, z + 45);
+        ctx.lineCap = "round";
+        ctx.strokeStyle = "#e0a01f";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(back.x, back.y); ctx.lineTo(tip.x, tip.y); ctx.stroke();
+        ctx.strokeStyle = "#5b6b80";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(back.x, back.y); ctx.lineTo(peak.x, peak.y); ctx.lineTo(tip.x, tip.y); ctx.moveTo(peak.x, peak.y); ctx.lineTo(p0.x, p0.y);
+        const cable = 15 + (prefersReducedMotion ? 0 : Math.sin(now * 0.0011) * 5);
+        ctx.moveTo(tip.x, tip.y); ctx.lineTo(tip.x, tip.y + cable); ctx.stroke();
+        ctx.lineCap = "butt";
+        const hx = mx + Math.cos(turn) * 1.9, hy = my + Math.sin(turn) * 1.9;
+        drawPrism(hx, hy, 0.4, 0.4, z + 35 - cable - 8, z + 35 - cable, "#ff9ebb", "#ff759f", "#e05780");
+      }
+
+      function drawChimneySmoke(b, now) {
+        drawPrism(b.gx - 0.7, b.gy - 0.4, 0.4, 0.4, b.h + 7, b.h + 22, "#8f4030", "#c65a40", "#9c4029");
+        if (prefersReducedMotion) return;
+        for (let i = 0; i < 4; i++) {
+          const p = (now * 0.00022 + i * 0.25) % 1;
+          const pt = iso(b.gx - 0.7, b.gy - 0.4, b.h + 24 + p * 34);
+          const s = 5 + p * 9;
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.75 * (1 - p)})`;
+          ctx.fillRect(pt.x - s / 2 - p * 12, pt.y - s / 2, s, s);
+        }
+      }
+
+      // Delivery drone, circling over the rooftops.
+      function dronePosition(now) {
+        const t = prefersReducedMotion ? 1.2 : now * 0.00028;
+        return { gx: Math.cos(t) * 6.4, gy: Math.sin(t * 2) * 3.6 + 0.5 };
+      }
+      function drawDrone(now, isNight) {
+        const { gx, gy } = dronePosition(now);
+        const z = 112 + Math.sin(now * 0.003) * 4;
+        drawPrism(gx, gy, 0.42, 0.42, z - 13, z - 4, "#f0c48a", "#dba564", "#b98343");
+        drawPrism(gx, gy, 0.62, 0.62, z - 3, z + 2, "#33445c", "#22304a", "#141e30");
+        for (const [ax, ay] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) {
+          const c = iso(gx, gy, z + 1), r = iso(gx + ax * 0.55, gy + ay * 0.55, z + 4);
+          ctx.strokeStyle = "#22304a"; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(r.x, r.y); ctx.stroke();
+          const w = 5 + Math.abs(Math.sin(now * 0.05 + ax + ay * 2)) * 4;
+          ctx.fillStyle = isNight ? "rgba(200, 225, 255, 0.55)" : "rgba(40, 66, 100, 0.4)";
+          ctx.beginPath(); ctx.ellipse(r.x, r.y, w, 2.6, 0, 0, Math.PI * 2); ctx.fill();
+        }
+        if (Math.sin(now * 0.008) > 0) {
+          const led = iso(gx + 0.31, gy + 0.31, z);
+          ctx.fillStyle = "#ff3b5c";
+          ctx.fillRect(led.x - 1.5, led.y - 1.5, 3, 3);
+        }
+      }
+
+      // Two small islands: a launch pad and an observatory.
+      function islandCenter(name) {
+        return name === "rocket"
+          ? { x: originX + lean.x * 1.4 + tileW * 17.4, y: originY + lean.y * 1.4 + tileH * 11.5 }
+          : { x: originX - lean.x * 0.6 - tileW * 17.4, y: originY - lean.y * 0.6 - tileH * 8.5 };
+      }
+
+      function onIsland(name, now, draw) {
+        const saved = [originX, originY, currentHoverZ];
+        const c = islandCenter(name);
+        originX = c.x;
+        originY = c.y;
+        currentHoverZ = prefersReducedMotion ? 0 : Math.sin(now * 0.0017 + (name === "rocket" ? 1 : 3)) * 5;
+        draw();
+        [originX, originY, currentHoverZ] = saved;
+      }
+
+      function drawIslet(isNight) {
+        const rock = isNight ? ["#43536b", "#344258", "#253043"] : ["#a5a9b8", "#8f94a8", "#6d7389"];
+        drawPrism(0.1, 0.1, 0.8, 0.8, -52, -38, ...rock);
+        drawPrism(-0.1, 0, 1.7, 1.7, -39, -25, ...rock);
+        drawPrism(0, 0, 2.7, 2.7, -26, -11, ...rock);
+        drawPrism(0, 0, 3.5, 3.5, -11, 0, ...(isNight ? ["#24543d", "#1a3d2c", "#122b1f"] : ["#7fd184", "#5cad62", "#438a49"]));
+      }
+
+      const rocket = { launchedAt: 0 };
+      function launchRocket() {
+        if (prefersReducedMotion || rocket.launchedAt) return;
+        rocket.launchedAt = performance.now();
+        noise(0.6, 4, 260);
+      }
+
+      function drawRocketIsland(now, isNight) {
+        drawIslet(isNight);
+        drawPrism(0.1, 0.1, 2.1, 2.1, 0, 3, "#cfd9e6", "#9fb0c6", "#7c8fa8");
+        drawTile(0.1, 0.1, 1.4, 1.4, 3.1, "#ffd166");
+        drawTile(0.1, 0.1, 1.1, 1.1, 3.2, "#8496ae");
+
+        let z = 3, burn = 0, tremble = 0;
+        if (rocket.launchedAt) {
+          const t = (now - rocket.launchedAt) / 1000;
+          if (t < 1.1) { burn = t / 1.1; tremble = 1; }
+          else if (t < 3.6) { burn = 1; z = 3 + (t - 1.1) ** 2 * 150; }
+          else if (t < 5) { z = 2000; }
+          else if (t < 7.6) { const k = 1 - (t - 5) / 2.6; burn = 0.75; z = 3 + k * k * 620; }
+          else rocket.launchedAt = 0;
+        }
+
+        // gantry
+        for (let i = 0; i < 4; i++) drawPrism(-0.75, 0.55, 0.34, 0.34, 3 + i * 13, 13 + i * 13, "#f28482", "#e05252", "#a83232");
+        const arm = iso(-0.75, 0.55, 40), arm2 = iso(-0.1, 0.2, 40);
+        if (z < 6) {
+          ctx.strokeStyle = "#a83232"; ctx.lineWidth = 3;
+          ctx.beginPath(); ctx.moveTo(arm.x, arm.y); ctx.lineTo(arm2.x, arm2.y); ctx.stroke();
+        }
+
+        if (burn) {
+          for (let i = 0; i < 10; i++) {
+            const p = (now * 0.0011 + i * 0.1) % 1;
+            const a = i * 2.4, near = Math.max(0, 1 - z / 260);
+            const pt = iso(0.1 + Math.cos(a) * p * 2.1, 0.1 + Math.sin(a) * p * 2.1, 5 + p * 8);
+            const s = 8 + p * 15;
+            ctx.fillStyle = `rgba(255, 255, 255, ${0.85 * (1 - p) * near * burn})`;
+            ctx.fillRect(pt.x - s / 2, pt.y - s / 2, s, s);
+          }
+        }
+
+        const top = iso(0.1, 0.1, z + 60).y;
+        if (top < -60) return;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, (top + 10) / 60)); // fade before the edge of the canvas
+        const rx = 0.1 + (tremble ? Math.sin(now * 0.09) * 0.03 : 0), ry = 0.1;
+        if (burn) {
+          const len = (16 + Math.sin(now * 0.06) * 5) * burn;
+          const f = iso(rx, ry, z);
+          glow(f.x, f.y + 8, 44, "255, 170, 40", 0.6 * burn);
+          drawPrism(rx, ry, 0.26, 0.26, z - len * 1.7, z - len * 0.7, "#fb5607", "#ff3355", "#d90429");
+          drawPrism(rx, ry, 0.42, 0.42, z - len, z, "#ffbe0b", "#ffd166", "#fb8c00");
+        }
+        drawPrism(rx - 0.42, ry + 0.05, 0.3, 0.16, z, z + 15, "#ff759f", "#ff5c8c", "#d63a6b");
+        drawPrism(rx, ry, 0.64, 0.64, z + 3, z + 40, "#ffffff", "#f7faff", "#c3d3e6");
+        drawPrism(rx + 0.05, ry + 0.42, 0.16, 0.3, z, z + 15, "#ff759f", "#ff5c8c", "#d63a6b");
+        drawPrism(rx + 0.42, ry + 0.05, 0.3, 0.16, z, z + 15, "#ff759f", "#ff5c8c", "#d63a6b");
+        drawPrism(rx, ry, 0.66, 0.66, z + 32, z + 36, "#ff759f", "#ff5c8c", "#d63a6b");
+        drawPrism(rx, ry, 0.46, 0.46, z + 40, z + 49, "#ff9ebb", "#ff759f", "#e05780");
+        drawPrism(rx, ry, 0.22, 0.22, z + 49, z + 57, "#ff9ebb", "#ff759f", "#e05780");
+        drawWallWindowLeft(rx, ry + 0.33, 0.28, z + 20, z + 28, "#48b5e8");
+        ctx.restore();
+      }
+
+      function drawObservatory(now, isNight) {
+        drawIslet(isNight);
+        const wall = isNight ? ["#5b78a3", "#47628c", "#2f4569"] : ["#ffffff", "#eef4fb", "#bccde2"];
+        const dome = isNight ? ["#89a9d6", "#6685b3", "#456088"] : ["#8fc3ef", "#69a7de", "#4782ba"];
+        drawPrism(0, 0, 2, 2, 0, 22, ...wall);
+        drawWallWindowLeft(0, 1.01, 0.5, 0, 14, isNight ? "#ffd166" : "#3d6ea6");
+        drawWallWindowRight(1.01, 0, 0.5, 8, 15, isNight ? "#ffd166" : "#fff3c4");
+        drawPrism(0, 0, 2.2, 2.2, 22, 25, ...wall);
+        const swing = prefersReducedMotion ? 0 : Math.sin(now * 0.0004) * 0.5;
+        const a = iso(0, 0, 38), b = iso(0.9 + swing, -0.9 + swing, 66);
+        ctx.lineCap = "butt";
+        ctx.strokeStyle = "#33445c"; ctx.lineWidth = 11;
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+        ctx.strokeStyle = "#ffd166"; ctx.lineWidth = 13;
+        ctx.beginPath(); ctx.moveTo(b.x + (a.x - b.x) * 0.14, b.y + (a.y - b.y) * 0.14); ctx.lineTo(b.x, b.y); ctx.stroke();
+        drawPrism(0, 0, 1.8, 1.8, 25, 35, ...dome);
+        drawPrism(0, 0, 1.4, 1.4, 35, 42, ...dome);
+        drawPrism(0, 0, 0.8, 0.8, 42, 46, ...dome);
+        drawTree({ gx: -1.35, gy: 1.3, s: 0.6, type: "emerald", phase: 1 }, isNight, now);
+      }
+
+      // Five cups of tea to find.
+      const teaCups = [
+        { gx: 2, gy: -8 },
+        { gx: -8, gy: -2 },
+        { gx: -8, gy: 5 },
+        { gx: 7, gy: 0 },
+        { gx: 8, gy: 8 },
+      ];
+      const teaCount = document.getElementById("tea-count");
+      const fireworks = [];
+      try {
+        JSON.parse(sessionStorage.getItem("wasif_tea") || "[]").forEach((i) => { if (teaCups[i]) teaCups[i].found = true; });
+      } catch (e) {}
+      const teaText = (n) => (n === 5 ? "tea 5/5, thanks for the walk" : `find the tea ${n}/5`);
+      if (teaCount) teaCount.textContent = teaText(teaCups.filter((c) => c.found).length);
+      function sipTea(now) {
+        if (shunsui.state !== "normal") return;
+        for (const cup of teaCups) {
+          if (cup.found || Math.hypot(shunsui.visGx - cup.gx, shunsui.visGy - cup.gy) > 0.45) continue;
+          cup.found = true;
+          spawnSakuraBurst(cup.gx, cup.gy, 26);
+          const n = teaCups.filter((c) => c.found).length;
+          if (teaCount) teaCount.textContent = teaText(n);
+          try {
+            sessionStorage.setItem("wasif_tea", JSON.stringify(teaCups.flatMap((c, i) => (c.found ? [i] : []))));
+          } catch (e) {}
+          [293.7, 370, 440].forEach((note, i) => pluck(note * 2, 0.16, i * 0.09));
+          if (n === 5 && !prefersReducedMotion) {
+            for (let i = 0; i < 12; i++) fireworks.push({ born: now + i * 330, x: W * (0.14 + Math.random() * 0.72), y: 40 + Math.random() * H * 0.3, hue: i });
+          }
+        }
+      }
+      function drawTeaCup(cup, now) {
+        const z = 5 + (prefersReducedMotion ? 0 : Math.sin(now * 0.004 + cup.gx) * 2);
+        const s = iso(cup.gx, cup.gy, 1.9);
+        glow(s.x, s.y - 6, 20, "255, 214, 120", 0.55);
+        drawPrism(cup.gx, cup.gy, 0.74, 0.74, z, z + 1.6, "#ffffff", "#dfe8f3", "#b9c8db");
+        drawPrism(cup.gx + 0.34, cup.gy - 0.05, 0.16, 0.2, z + 4, z + 9, "#ffffff", "#ff9ebb", "#e05780");
+        drawPrism(cup.gx, cup.gy, 0.5, 0.5, z + 1.6, z + 11, "#ffffff", "#ff9ebb", "#e05780");
+        drawTile(cup.gx, cup.gy, 0.36, 0.36, z + 11.1, "#a8602c");
+        const top = iso(cup.gx, cup.gy, z + 13);
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.lineWidth = 1.6;
+        for (const dx of [-3, 3]) {
+          ctx.beginPath();
+          for (let i = 0; i <= 5; i++) ctx.lineTo(top.x + dx + Math.sin(now * 0.005 + i * 1.1 + dx) * 1.8, top.y - i * 2.6);
+          ctx.stroke();
+        }
+      }
+      function drawFireworks(now) {
+        const colors = ["255, 117, 159", "255, 209, 102", "72, 181, 232", "150, 120, 255"];
+        for (let i = fireworks.length - 1; i >= 0; i--) {
+          const f = fireworks[i], t = (now - f.born) / 1300;
+          if (t < 0) continue;
+          if (t >= 1) { fireworks.splice(i, 1); continue; }
+          const r = 74 * (1 - (1 - t) ** 3);
+          for (let k = 0; k < 30; k++) {
+            const a = (k / 30) * Math.PI * 2, m = k % 2 ? 1 : 0.6, s = 4.5 * (1 - t) + 1;
+            ctx.fillStyle = `rgba(${colors[(f.hue + (k % 2)) % 4]}, ${1 - t})`;
+            ctx.fillRect(f.x + Math.cos(a) * r * m - s / 2, f.y + Math.sin(a) * r * m + t * t * 26 - s / 2, s, s);
+          }
+        }
+      }
+
+      const fireflies = Array.from({ length: 26 }, (_, i) => ({ gx: ((i * 7.3) % 17) - 8.5, gy: ((i * 4.7) % 17) - 8.5, p: i * 1.7 }));
+      function drawNightLights(now) {
+        ctx.save();
+        ctx.globalCompositeOperation = "lighter";
+        LANTERNS.forEach((l) => {
+          const p = iso(l.gx, l.gy, 14);
+          glow(p.x, p.y, tileW * 2.6, "255, 180, 80", 0.3);
+        });
+        Object.values(BUILDINGS).forEach((b) => {
+          const p = iso(b.gx, b.gy + b.wy / 2, 12);
+          glow(p.x, p.y, tileW * 2.6, "255, 180, 80", 0.18);
+        });
+        cars.forEach((c) => {
+          const f = c.axis === "x" ? [0.9, 0] : [0, -0.9];
+          const p = iso(c.gx + f[0] * 1.5, c.gy + f[1] * 1.5, 4);
+          glow(p.x, p.y, tileW * 1.5, "255, 240, 190", 0.38);
+        });
+        fireflies.forEach((f) => {
+          const p = iso(f.gx + Math.sin(now * 0.0006 + f.p) * 0.8, f.gy + Math.cos(now * 0.0005 + f.p) * 0.8, 14 + Math.sin(now * 0.0013 + f.p) * 9);
+          glow(p.x, p.y, 7, "214, 255, 130", 0.45 + 0.45 * Math.sin(now * 0.003 + f.p));
+        });
+        ctx.restore();
+      }
+
+      function driftOnLog(now) {
+          const onFixedCrossing =
+            (shunsui.visGx >= -1.6 && shunsui.visGx <= 0.4) ||
+            Math.abs(shunsui.visGx - STEPPING_STONES_GX) < 0.65;
+          if (!onFixedCrossing) {
+            let ridingLog = null;
+            for (const log of riverLogs) {
+              if (Math.abs(shunsui.visGx - log.gx) < log.len * 0.55) {
+                ridingLog = log;
+                break;
+              }
+            }
+            if (ridingLog) {
+              if (!prefersReducedMotion) {
+                shunsui.visGx += ridingLog.speed * step;
+                shunsui.gx = Math.round(shunsui.visGx);
+              }
+              if (shunsui.visGx > 8.5 || shunsui.visGx < -8.5) triggerDrown(now);
+            } else if (!isSafeRiverCrossing(shunsui.visGx, 0)) {
+              triggerDrown(now);
+            }
+          }
+      }
+
+      // ==================== SOUND (off until asked for) ====================
+      const soundBtn = document.getElementById("sound-toggle");
+      const SCALE = [220, 246.9, 293.7, 329.6, 392, 440, 493.9, 587.3];
+      let audio = null, master = null, soundOn = false;
+      function pluck(freq, volume = 0.2, delay = 0) {
+        if (!soundOn) return;
+        // Karplus-Strong: a burst of noise in a short averaging loop sounds like a plucked string.
+        const rate = audio.sampleRate, n = Math.round(rate / freq), len = Math.round(rate * 1.7);
+        const buffer = audio.createBuffer(1, len, rate), d = buffer.getChannelData(0);
+        for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+        for (let i = n; i < len; i++) d[i] = (d[i - n] + d[Math.max(0, i - n - 1)]) * 0.4975;
+        const src = audio.createBufferSource(), g = audio.createGain();
+        src.buffer = buffer;
+        g.gain.value = volume;
+        src.connect(g).connect(master);
+        src.start(audio.currentTime + delay);
+      }
+      function noise(volume, seconds, cutoff, loop = false) {
+        if (!soundOn) return;
+        const len = Math.round(audio.sampleRate * seconds), buffer = audio.createBuffer(1, len, audio.sampleRate);
+        const d = buffer.getChannelData(0);
+        for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (loop ? 1 : Math.sin((i / len) * Math.PI));
+        const src = audio.createBufferSource(), low = audio.createBiquadFilter(), g = audio.createGain();
+        src.buffer = buffer;
+        src.loop = loop;
+        low.type = "lowpass";
+        low.frequency.value = cutoff;
+        g.gain.value = volume;
+        src.connect(low).connect(g).connect(master);
+        src.start();
+      }
+      // A soft piano: a few decaying partials, a felt-like attack, and a long room behind it.
+      let room = null;
+      const hz = (midi) => 440 * 2 ** ((midi - 69) / 12);
+      function piano(midi, volume, delay = 0) {
+        const at = audio.currentTime + delay, base = hz(midi), ring = 5.5 - (midi - 50) * 0.055;
+        const out = audio.createGain(), felt = audio.createBiquadFilter();
+        felt.type = "lowpass";
+        felt.frequency.setValueAtTime(base * 5 + 500, at);
+        felt.frequency.exponentialRampToValueAtTime(base * 1.6 + 200, at + 1.6);
+        out.gain.value = volume;
+        felt.connect(out);
+        out.connect(master);
+        out.connect(room);
+        [[1, 1], [2, 0.42], [3, 0.2], [4, 0.09], [5, 0.04]].forEach(([n, level]) => {
+          const osc = audio.createOscillator(), g = audio.createGain();
+          osc.frequency.value = base * n * Math.sqrt(1 + 0.0004 * n * n);
+          osc.detune.value = Math.random() * 5 - 2.5;
+          g.gain.setValueAtTime(0, at);
+          g.gain.linearRampToValueAtTime(level, at + 0.012);
+          g.gain.exponentialRampToValueAtTime(0.0001, at + ring / (1 + (n - 1) * 0.55));
+          osc.connect(g).connect(felt);
+          osc.start(at);
+          osc.stop(at + ring + 0.1);
+        });
+      }
+      function makeRoom() {
+        const seconds = 3.6, n = Math.round(audio.sampleRate * seconds), impulse = audio.createBuffer(2, n, audio.sampleRate);
+        for (let ch = 0; ch < 2; ch++) {
+          const d = impulse.getChannelData(ch);
+          let smooth = 0;
+          for (let i = 0; i < n; i++) {
+            smooth += (Math.random() * 2 - 1 - smooth) * 0.35;
+            d[i] = smooth * (1 - i / n) ** 3;
+          }
+        }
+        room = audio.createConvolver();
+        room.buffer = impulse;
+        const wet = audio.createGain();
+        wet.gain.value = 0.55;
+        room.connect(wet).connect(master);
+      }
+
+      // The piece writes itself: a low note, a few higher ones from the same chord, then a rest.
+      const CHORDS = [
+        [43, 62, 66, 69, 71, 74],
+        [40, 59, 62, 67, 69, 74],
+        [48, 64, 67, 71, 74, 76],
+        [45, 60, 64, 67, 71, 76],
+        [38, 57, 62, 66, 69, 73],
+      ];
+      let chord = 0;
+      const listening = () => soundOn && !document.hidden;
+      function playTune() {
+        let wait = 1500;
+        if (listening()) {
+          const [low, ...high] = CHORDS[chord];
+          chord = (chord + 1 + Math.floor(Math.random() * 3)) % CHORDS.length;
+          piano(low, 0.13);
+          let t = 0.55 + Math.random() * 0.5, k = Math.floor(Math.random() * high.length);
+          const count = 3 + Math.floor(Math.random() * 3);
+          for (let i = 0; i < count; i++) {
+            piano(high[k], 0.09 + Math.random() * 0.05, t);
+            k = Math.max(0, Math.min(high.length - 1, k + [-2, -1, 1, 2][Math.floor(Math.random() * 4)]));
+            t += [0.55, 0.55, 1.1][Math.floor(Math.random() * 3)] + Math.random() * 0.06;
+          }
+          wait = (t + 2.2 + Math.random() * 2.4) * 1000;
+        }
+        setTimeout(playTune, wait);
+      }
+
+      // Birds in the day, crickets at night.
+      function playWildlife() {
+        const night = root.getAttribute("data-theme") === "night";
+        if (listening()) {
+          const pan = audio.createStereoPanner ? audio.createStereoPanner() : audio.createGain();
+          if (pan.pan) pan.pan.value = Math.random() * 1.6 - 0.8;
+          pan.connect(master);
+          pan.connect(room);
+          const base = night ? 4300 : 2300 + Math.random() * 1500;
+          const count = night ? 3 : 2 + Math.floor(Math.random() * 5);
+          for (let i = 0; i < count; i++) {
+            const at = audio.currentTime + i * (night ? 0.055 : 0.1 + Math.random() * 0.09), long = night ? 0.035 : 0.05 + Math.random() * 0.08;
+            const osc = audio.createOscillator(), g = audio.createGain();
+            osc.frequency.setValueAtTime(base * (night ? 1 : 0.9 + Math.random() * 0.4), at);
+            osc.frequency.exponentialRampToValueAtTime(base * (night ? 1 : 0.8 + Math.random() * 0.6), at + long);
+            g.gain.setValueAtTime(0, at);
+            g.gain.linearRampToValueAtTime(night ? 0.006 : 0.016, at + long * 0.3);
+            g.gain.linearRampToValueAtTime(0, at + long);
+            osc.connect(g).connect(pan);
+            osc.start(at);
+            osc.stop(at + long + 0.02);
+          }
+        }
+        setTimeout(playWildlife, night ? 700 + Math.random() * 900 : 1400 + Math.random() * 4200);
+      }
+
+      soundBtn?.addEventListener("click", () => {
+        const Audio = window.AudioContext || window.webkitAudioContext;
+        if (!Audio) { soundBtn.hidden = true; return; }
+        soundOn = !soundOn;
+        soundBtn.setAttribute("aria-pressed", String(soundOn));
+        soundBtn.textContent = soundOn ? "mute" : "sound";
+        if (!audio) {
+          audio = new Audio();
+          master = audio.createGain();
+          master.connect(audio.destination);
+          makeRoom();
+          noise(0.012, 4, 600, true); // the river
+          playTune();
+          playWildlife();
+        }
+        if (soundOn) audio.resume();
+        else audio.suspend();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (audio && soundOn) document.hidden ? audio.suspend() : audio.resume();
+      });
+
+      // ==================== TOWNSPEOPLE ====================
+      const PLACES = [[-5, -4], [4, -4], [4, 3], [2, 5], [-4, 2], [3, -6], [0, -7], [-3, 5], [-7, 6], [7, 7], [1, 2], [7, -3], [-3, -3]];
+      const people = [
+        { at: 0, coat: ["#3fa796", "#2f8878", "#22695c"], hair: "#2b1d16", says: "the lab's hologram is new" },
+        { at: 3, coat: ["#f6f1e4", "#e3dbc6", "#c4b998"], hair: "#4a4a55", says: "psst, click the rocket" },
+        { at: 6, coat: ["#8a6fd1", "#6f55b5", "#533d90"], hair: "#1d1a2b", says: "chai is by the lab" },
+        { at: 8, coat: ["#e2703a", "#c4572a", "#99411d"], hair: "#3a2418", says: "watch out for the cars" },
+        { at: 9, coat: ["#3d7dca", "#2f63a6", "#224a80"], hair: "#241a14", says: "the stones are quicker" },
+      ].map((p) => ({ ...p, gx: PLACES[p.at][0], gy: PLACES[p.at][1], path: [], rest: 500 + p.at * 300, stride: 0 }));
+
+      const carNear = (gx, gy) => cars.some((c) => (c.axis === "x" ? Math.abs(c.gy - gy) < 0.7 && gx - c.gx > -1 && gx - c.gx < 2.8 : Math.abs(c.gx - gx) < 0.7 && c.gy - gy > -1 && c.gy - gy < 2.8));
+      const onAnyRoad = (p) => Math.abs(p.gy + 2) < 0.7 || (Math.abs(p.gx + 1) < 0.7 && Math.abs(p.gy) > 0.7);
+      // Cars give way to townspeople already on the road.
+      function carMayGo(car) {
+        return !people.some((p) => {
+          const ahead = car.axis === "x" ? p.gx - car.gx : car.gy - p.gy;
+          const side = car.axis === "x" ? p.gy - car.gy : p.gx - car.gx;
+          return Math.abs(side) < 0.6 && ahead > 0.3 && ahead < 1.6;
+        });
+      }
+
+      function movePeople() {
+        if (prefersReducedMotion) return;
+        for (const p of people) {
+          if (p.rest > 0) { p.rest -= 16.7 * step; p.moving = false; continue; }
+          if (!p.path.length) {
+            const [tx, ty] = PLACES[Math.floor(Math.random() * PLACES.length)];
+            p.path = findPath(Math.round(p.gx), Math.round(p.gy), tx, ty);
+            if (!p.path.length) { p.rest = 900; continue; }
+          }
+          const next = p.path[0];
+          if (!onAnyRoad(p) && onRoad(next.gx, next.gy) && carNear(next.gx, next.gy)) { p.moving = false; continue; }
+          const dx = next.gx - p.gx, dy = next.gy - p.gy, d = Math.hypot(dx, dy), v = 0.024 * step;
+          p.moving = true;
+          p.stride += 0.17 * step;
+          if (d <= v) {
+            p.gx = next.gx;
+            p.gy = next.gy;
+            p.path.shift();
+            if (!p.path.length) p.rest = 1600 + Math.random() * 4200;
+          } else {
+            p.gx += (dx / d) * v;
+            p.gy += (dy / d) * v;
+          }
+        }
+      }
+
+      function drawPerson(p) {
+        const s = iso(p.gx, p.gy, 1.8);
+        ctx.fillStyle = "rgba(15, 30, 55, 0.24)";
+        ctx.beginPath(); ctx.ellipse(s.x, s.y, 7, 3.6, 0, 0, Math.PI * 2); ctx.fill();
+        const swing = p.moving ? Math.sin(p.stride) * 0.11 : 0;
+        const z = 1.8 + (p.moving ? Math.abs(Math.sin(p.stride)) * 1.2 : 0);
+        const legs = ["#f3f0e8", "#d9d3c4", "#b8b09c"];
+        drawPrism(p.gx - 0.08 + swing, p.gy - 0.05, 0.13, 0.13, z, z + 5, ...legs);
+        drawPrism(p.gx + 0.08 - swing, p.gy + 0.05, 0.13, 0.13, z, z + 5, ...legs);
+        drawPrism(p.gx, p.gy, 0.34, 0.28, z + 4, z + 15, ...p.coat);
+        drawPrism(p.gx, p.gy, 0.27, 0.27, z + 15, z + 20, "#c98f62", "#c98f62", "#a9714a");
+        drawPrism(p.gx - 0.02, p.gy - 0.02, 0.31, 0.31, z + 19, z + 22.5, p.hair, p.hair, p.hair);
+      }
+
+      function drawSpeech(isNight) {
+        const p = people.find((q) => Math.hypot(q.gx - shunsui.visGx, q.gy - shunsui.visGy) < 1.7);
+        if (!p) return;
+        const c = iso(p.gx, p.gy, 34);
+        ctx.font = '600 11px "IBM Plex Mono", monospace';
+        const w = ctx.measureText(p.says).width + 18;
+        ctx.fillStyle = isNight ? "rgba(13, 27, 48, 0.95)" : "rgba(255, 255, 255, 0.97)";
+        ctx.beginPath();
+        ctx.roundRect ? ctx.roundRect(c.x - w / 2, c.y - 24, w, 22, 6) : ctx.rect(c.x - w / 2, c.y - 24, w, 22);
+        ctx.moveTo(c.x - 5, c.y - 3); ctx.lineTo(c.x, c.y + 4); ctx.lineTo(c.x + 5, c.y - 3);
+        ctx.fill();
+        ctx.fillStyle = isNight ? "#eef5fc" : "#122946";
+        ctx.textAlign = "center";
+        ctx.fillText(p.says, c.x, c.y - 9);
+        ctx.textAlign = "start";
+      }
+
+      // A cat that follows a few steps behind.
+      const cat = { gx: SPAWN_GX - 1, gy: SPAWN_GY + 1, stride: 0, moving: false, fx: 1, fy: 0 };
+      function moveCat() {
+        const dx = shunsui.visGx - cat.gx, dy = shunsui.visGy - cat.gy, d = Math.hypot(dx, dy);
+        cat.moving = d > (cat.moving ? 1.05 : 1.7) && shunsui.state === "normal" && Math.abs(shunsui.visGy) > 0.4;
+        if (!cat.moving) return;
+        const v = Math.min(0.12, 0.028 + d * 0.013) * step;
+        cat.gx += (dx / d) * v;
+        cat.gy += (dy / d) * v;
+        cat.fx = Math.abs(dx) > Math.abs(dy) ? Math.sign(dx) : 0;
+        cat.fy = cat.fx ? 0 : Math.sign(dy);
+        cat.stride += 0.3 * step;
+      }
+      function drawCat(now) {
+        // It jumps the river in one leap.
+        const over = Math.max(0, 1 - Math.abs(cat.gy) / 1.1) * 16;
+        const z = 1.8 + over + (cat.moving ? Math.abs(Math.sin(cat.stride)) * 1.6 : 0);
+        const fur = ["#f4a340", "#e08a28", "#b96a18"], white = ["#fff6e6", "#f3e4c8", "#d8c4a0"];
+        const { fx, fy } = cat;
+        const tail = Math.sin(now * 0.004) * 0.07;
+        const parts = [
+          [-0.3, () => drawPrism(cat.gx - fx * 0.3 + fy * tail, cat.gy - fy * 0.3 + fx * tail, 0.09, 0.09, z + 3, z + 11, ...fur)],
+          [0, () => drawPrism(cat.gx, cat.gy, fx ? 0.46 : 0.24, fx ? 0.24 : 0.46, z, z + 6, ...fur)],
+          [0.28, () => {
+            const hx = cat.gx + fx * 0.28, hy = cat.gy + fy * 0.28;
+            drawPrism(hx, hy, 0.26, 0.26, z + 3.5, z + 9.5, ...fur);
+            drawPrism(hx - fy * 0.08 - 0.02, hy - fx * 0.08 - 0.02, 0.08, 0.08, z + 9.5, z + 12, ...white);
+            drawPrism(hx + fy * 0.08 - 0.02, hy + fx * 0.08 - 0.02, 0.08, 0.08, z + 9.5, z + 12, ...white);
+          }],
+        ];
+        parts.sort((a, b) => a[0] * (fx + fy) - b[0] * (fx + fy)).forEach(([, draw]) => draw());
+      }
+
+      // ==================== CHAI STALL, PATHS, LIGHTS, KITES ====================
+      function drawChaiStall(now, isNight) {
+        const { gx, gy } = CHAI;
+        const wood = isNight ? ["#8a6340", "#6e4c2e", "#4c331d"] : ["#d9a066", "#b9804a", "#8f5f33"];
+        for (const [x, y] of [[-0.75, -0.5], [0.75, -0.5]]) drawPrism(gx + x, gy + y, 0.1, 0.1, 1.6, 30, ...wood);
+        drawPrism(gx, gy - 0.35, 1.5, 0.2, 1.6, 20, ...wood);
+        drawPrism(gx, gy + 0.1, 1.6, 0.6, 1.6, 12, ...wood);
+        // kettle and glasses
+        drawPrism(gx - 0.4, gy + 0.1, 0.34, 0.34, 12, 18, "#dfe6ee", "#aeb9c8", "#7f8da0");
+        drawPrism(gx - 0.4, gy + 0.1, 0.14, 0.14, 18, 20, "#3b4656", "#3b4656", "#2a3341");
+        for (const x of [0.1, 0.32, 0.54]) drawPrism(gx + x, gy + 0.22, 0.12, 0.12, 12, 15.5, "#e9c08d", "#c27a3c", "#9a5c28");
+        for (const [x, y] of [[-0.75, 0.6], [0.75, 0.6]]) drawPrism(gx + x, gy + y, 0.1, 0.1, 1.6, 27, ...wood);
+        for (let i = 0; i < 6; i++) {
+          const x0 = gx - 0.98 + i * 0.327, red = i % 2 === 0;
+          const top = red ? (isNight ? "#a83a4a" : "#e84a5f") : (isNight ? "#a9b6cb" : "#ffffff");
+          const lip = red ? (isNight ? "#83293a" : "#c93348") : (isNight ? "#8796b0" : "#dfe8f3");
+          drawPoly([iso(x0, gy - 0.65, 33), iso(x0 + 0.327, gy - 0.65, 33), iso(x0 + 0.327, gy + 0.8, 26), iso(x0, gy + 0.8, 26)], top);
+          drawPoly([iso(x0, gy + 0.8, 26), iso(x0 + 0.327, gy + 0.8, 26), iso(x0 + 0.327, gy + 0.8, 22), iso(x0 + 0.163, gy + 0.8, 20.5), iso(x0, gy + 0.8, 22)], lip);
+        }
+        drawPrism(gx - 0.6, gy + 1.15, 0.34, 0.34, 1.6, 7, ...wood);
+        drawPrism(gx + 0.5, gy + 1.15, 0.34, 0.34, 1.6, 7, ...wood);
+        if (prefersReducedMotion) return;
+        for (let i = 0; i < 3; i++) {
+          const p = (now * 0.0004 + i / 3) % 1, s = iso(gx - 0.4 + 0.75, gy + 0.85, 21 + p * 24);
+          ctx.fillStyle = `rgba(255, 255, 255, ${0.6 * Math.sin(p * Math.PI)})`;
+          ctx.beginPath(); ctx.arc(s.x + Math.sin(p * 6 + i) * 3, s.y, 2 + p * 3.5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      const PAVING = [[-5, -3], [4, -3], [3, 3], [2, 3], [1, 3], [0, 3], [-3, 2], [-2, 2], [0, -3], [0, -4], [0, -6], [0, -7], [1, -7], [3, -6], [3, -5], [3, -4]];
+      function drawPaving(isNight) {
+        const a = isNight ? "#4d6487" : "#e9eff6", b = isNight ? "#415778" : "#d5dfeb";
+        PAVING.forEach(([x, y], i) => {
+          drawTile(x - 0.24, y - 0.22, 0.4, 0.44, 1.75, i % 2 ? a : b);
+          drawTile(x + 0.23, y - 0.25, 0.42, 0.36, 1.75, i % 2 ? b : a);
+          drawTile(x - 0.2, y + 0.26, 0.48, 0.36, 1.75, i % 3 ? a : b);
+          drawTile(x + 0.27, y + 0.22, 0.34, 0.44, 1.75, i % 3 ? b : a);
+        });
+      }
+
+      function drawSheen(isNight) {
+        const r = GRID_RADIUS, l = iso(-r, r), t = iso(-r, -r), b = iso(r, r), right = iso(r, -r);
+        const g = ctx.createLinearGradient(l.x, t.y, right.x, b.y);
+        g.addColorStop(0, isNight ? "rgba(140, 180, 255, 0.12)" : "rgba(255, 248, 214, 0.3)");
+        g.addColorStop(0.55, "rgba(255, 255, 255, 0)");
+        g.addColorStop(1, isNight ? "rgba(2, 8, 24, 0.3)" : "rgba(30, 70, 130, 0.13)");
+        drawPoly([t, right, b, l], g);
+      }
+
+      function drawStringLights(y, now, isNight) {
+        const a = iso(-2.2, y, 20), b = iso(2.2, y, 20);
+        const at = (t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t + Math.sin(t * Math.PI) * 9 });
+        ctx.strokeStyle = isNight ? "rgba(200, 215, 240, 0.4)" : "rgba(40, 60, 90, 0.45)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = 0; i <= 14; i++) { const p = at(i / 14); ctx.lineTo(p.x, p.y); }
+        ctx.stroke();
+        const colors = ["#ffd166", "#ff759f", "#6fd3f0", "#9be28a"];
+        for (let i = 1; i < 10; i++) {
+          const p = at(i / 10);
+          if (isNight) glow(p.x, p.y + 2, 11, "255, 215, 130", 0.45 + 0.2 * Math.sin(now * 0.002 + i * 2));
+          ctx.fillStyle = colors[i % 4];
+          ctx.beginPath(); ctx.arc(p.x, p.y + 2, 2.3, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+
+      // Basant: kites over the back of the town.
+      const kites = [
+        { gx: 8.3, gy: -8.2, dx: 46, up: 150, colors: ["#ff5a7a", "#ffd166"], p: 0 },
+        { gx: 4.6, gy: -8.6, dx: 30, up: 118, colors: ["#6b5bd6", "#7fe0d0"], p: 2.2 },
+        { gx: -8.6, gy: 0.9, dx: -14, up: 128, colors: ["#ff9f43", "#ffffff"], p: 4.1 },
+      ];
+      function drawKites(now) {
+        kites.forEach((k) => {
+          const t = prefersReducedMotion ? k.p : now * 0.0009 + k.p;
+          const from = iso(k.gx, k.gy, 4);
+          const x = from.x + k.dx + Math.sin(t) * 20, y = from.y - k.up + Math.sin(t * 2.1) * 9;
+          const tilt = 0.25 + Math.cos(t) * 0.22, s = 15;
+          ctx.strokeStyle = "rgba(90, 110, 140, 0.5)";
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.moveTo(from.x, from.y);
+          ctx.quadraticCurveTo(from.x + k.dx * 0.1, y + k.up * 0.35, x, y);
+          ctx.stroke();
+          ctx.save();
+          ctx.translate(x, y);
+          ctx.rotate(tilt);
+          ctx.strokeStyle = k.colors[0];
+          ctx.lineWidth = 2.4;
+          ctx.beginPath();
+          for (let i = 0; i <= 8; i++) ctx.lineTo(Math.sin(t * 4 - i * 0.8) * i * 0.75, s + i * 3.6);
+          ctx.stroke();
+          drawPoly([{ x: 0, y: -s }, { x: s, y: 0 }, { x: 0, y: s }, { x: -s, y: 0 }], k.colors[0]);
+          drawPoly([{ x: 0, y: -s }, { x: s, y: 0 }, { x: 0, y: 0 }], k.colors[1]);
+          drawPoly([{ x: 0, y: s }, { x: -s, y: 0 }, { x: 0, y: 0 }], k.colors[1]);
+          ctx.restore();
+        });
+      }
+
+      function drawIslandNames(isNight) {
+        ctx.font = '600 11.5px "IBM Plex Mono", monospace';
+        ctx.textAlign = "center";
+        ctx.fillStyle = isNight ? "rgba(190, 212, 240, 0.8)" : "rgba(40, 74, 116, 0.8)";
+        const r = islandCenter("rocket"), ob = islandCenter("observatory");
+        ctx.fillText("launch", r.x, r.y + 78);
+        ctx.fillText(isNight ? "bring the day" : "bring the night", ob.x - 12, ob.y - 72);
+        ctx.textAlign = "start";
+      }
+
+      // The little buildings beside each heading are the same ones as in town.
+      const signs = [...document.querySelectorAll(".sign canvas")].map((canvas) => ({ canvas, id: canvas.closest("section").id }));
+      drawSigns = () => {
+        const isNight = root.getAttribute("data-theme") === "night";
+        const saved = [ctx, originX, originY, tileW, tileH, currentHoverZ];
+        for (const { canvas, id } of signs) {
+          const w = 132, h = 112, k = 3;
+          canvas.width = w * k;
+          canvas.height = h * k;
+          ctx = canvas.getContext("2d");
+          const scale = id === "honors" ? 0.7 : 0.74;
+          ctx.scale(k * scale, k * scale);
+          tileW = 19;
+          tileH = tileW * 0.515;
+          currentHoverZ = 0;
+          const b = BUILDINGS[id];
+          const ox = w / 2 / scale, oy = (id === "honors" ? 66 : 79) / scale;
+          originX = ox - (b ? (b.gx - b.gy) * tileW : 0);
+          originY = oy - (b ? (b.gx + b.gy) * tileH : 0);
+          if (b) {
+            drawPrism(b.gx, b.gy, b.wx + 0.9, b.wy + 0.9, -7, 0, ...(isNight ? ["#24543d", "#1a3d2c", "#122b1f"] : ["#7fd184", "#5cad62", "#438a49"]));
+            drawBuilding(b, isNight, 5200);
+          } else drawObservatory(5200, isNight);
+        }
+        [ctx, originX, originY, tileW, tileH, currentHoverZ] = saved;
+      };
+
+      // Buildings and trees pop up one after another when the page opens.
+      const opened = performance.now();
+      function popUp(now, order) {
+        if (prefersReducedMotion) return 1;
+        const t = Math.max(0, Math.min(1, (now - opened - 150 - order * 90) / 620));
+        return t >= 1 ? 1 : Math.max(0.02, 1 + 2.7 * (t - 1) ** 3 + 1.7 * (t - 1) ** 2);
+      }
+
+      // The scene leans a little towards the pointer.
+      const lean = { x: 0, y: 0, tx: 0, ty: 0 };
+      window.addEventListener("pointermove", (e) => {
+        if (e.pointerType !== "mouse") return;
+        lean.tx = (e.clientX / innerWidth - 0.5) * -14;
+        lean.ty = (e.clientY / innerHeight - 0.5) * -8;
+      }, { passive: true });
+
       // ==================== MAIN RENDER LOOP ====================
       function renderTown(now) {
         if (!ctx) return;
@@ -1922,6 +2948,13 @@
 
         const isNight = root.getAttribute("data-theme") === "night";
         currentHoverZ = prefersReducedMotion ? 0 : Math.sin(now * 0.0024) * 3.5;
+        if (prefersReducedMotion) lean.tx = lean.ty = 0;
+        lean.x += (lean.tx - lean.x) * 0.06 * step;
+        lean.y += (lean.ty - lean.y) * 0.06 * step;
+        originX = baseX + lean.x;
+        originY = baseY + lean.y;
+        movePeople();
+        moveCat();
 
         if (shunsui.state === "drowning") {
           const elapsed = now - shunsui.stateStart;
@@ -1931,8 +2964,8 @@
           const elapsed = now - shunsui.stateStart;
           const t = Math.min(1, elapsed / 650);
           shunsui.hopZ = Math.sin(t * Math.PI) * 38;
-          shunsui.visGx += 0.06;
-          shunsui.visGy += 0.06;
+          shunsui.visGx += 0.06 * step;
+          shunsui.visGy += 0.06 * step;
           if (elapsed > 680) respawnAtBase();
         } else if (shunsui.hopping) {
           const t = Math.min(1, (now - shunsui.hopStart) / 175);
@@ -1954,32 +2987,21 @@
               updateProximityControls();
             }
           }
+        } else if (shunsui.state === "normal" && !inProfile && (nextMove || held.length)) {
+          const dir = nextMove || held[0];
+          nextMove = null;
+          manualMove(dir);
+          if (!shunsui.hopping && shunsui.gy === 0) driftOnLog(now);
         } else if (shunsui.pathQueue.length > 0) {
           const next = shunsui.pathQueue.shift();
           stepToward(next.gx, next.gy);
         } else if (shunsui.gy === 0) {
-          const onFixedCrossing =
-            (shunsui.visGx >= -1.6 && shunsui.visGx <= 0.4) ||
-            Math.abs(shunsui.visGx - STEPPING_STONES_GX) < 0.65;
-          if (!onFixedCrossing) {
-            let ridingLog = null;
-            for (const log of riverLogs) {
-              if (Math.abs(shunsui.visGx - log.gx) < log.len * 0.55) {
-                ridingLog = log;
-                break;
-              }
-            }
-            if (ridingLog) {
-              if (!prefersReducedMotion) {
-                shunsui.visGx += ridingLog.speed;
-                shunsui.gx = Math.round(shunsui.visGx);
-              }
-              if (shunsui.visGx > 8.5 || shunsui.visGx < -8.5) triggerDrown(now);
-            } else if (!isSafeRiverCrossing(shunsui.visGx, 0)) {
-              triggerDrown(now);
-            }
-          }
+          driftOnLog(now);
         }
+
+        sipTea(now);
+        onIsland("observatory", now, () => drawObservatory(now, isNight));
+        drawKites(now);
 
         // 1. Anchored Ground Drop Shadow (breathes subtly as platform hovers above)
         const shadowScale = 1 - currentHoverZ * 0.01;
@@ -2004,7 +3026,7 @@
           { gx: -7.8, gy: 8.6, size: 1.45, phase: 0.0 },
           { gx: 0.0, gy: 8.7, size: 1.65, phase: 1.3 },
           { gx: 8.6, gy: 8.6, size: 2.1, phase: 2.5 }, // Main front-center corner thruster
-          { gx: 8.7, gy: 0.0, size: 1.65, phase: 3.7 },
+          { gx: 8.7, gy: 4.0, size: 1.65, phase: 3.7 },
           { gx: 8.6, gy: -7.8, size: 1.45, phase: 4.9 },
         ];
 
@@ -2117,6 +3139,9 @@
           drawTile(rx + waveShift * 0.8, 0, 0.9, 0.14, 0.7, "rgba(255, 255, 255, 0.48)");
         }
 
+        drawKoi(now);
+        drawWaterfall(now, isNight);
+
         lilyPads.forEach((lp) => {
           drawTile(lp.gx, lp.gy, 0.62, 0.62, 0.8, "#52b788");
           if (lp.hasLotus) {
@@ -2126,7 +3151,7 @@
 
         riverLogs.forEach((log, idx) => {
           if (!prefersReducedMotion) {
-            log.gx += log.speed;
+            log.gx += log.speed * step;
             if (log.gx > 7.8) log.gx = -7.8;
           }
           const logBob = prefersReducedMotion ? 0 : Math.sin(now * 0.004 + idx * 2.1) * 0.55;
@@ -2186,8 +3211,8 @@
           ctx.strokeStyle = `rgba(255, 255, 255, ${wr.alpha})`;
           ctx.lineWidth = 2;
           ctx.stroke();
-          wr.r += 0.55;
-          wr.alpha -= 0.025;
+          wr.r += 0.55 * step;
+          wr.alpha -= 0.025 * step;
           if (wr.alpha <= 0) waterRings.splice(i, 1);
         }
 
@@ -2221,6 +3246,10 @@
           drawTile(b.doorGx, b.doorGy, 0.95, 0.95, 1.8, padCol, "#ff759f");
         });
 
+        drawPaving(isNight);
+        drawSheen(isNight);
+        drawGroundShadows(now, isNight);
+
         shunsui.pathQueue.forEach((step) => {
           drawTile(step.gx, step.gy, 0.36, 0.36, 1.9, "rgba(255, 117, 159, 0.85)");
         });
@@ -2231,14 +3260,24 @@
         Object.values(BUILDINGS).forEach((b) => {
           renderables.push({
             depth: b.gx + b.gy,
-            draw: () => drawBuilding(b, isNight, now),
+            draw: () => {
+              // Buildings rise a little when you point at them or walk up.
+              const lifted = hoverBuilding === b || shunsui.nearBuilding === b;
+              b.lift = (b.lift || 0) + ((lifted ? 8 : 0) - (b.lift || 0)) * 0.16;
+              const fullHeight = b.h;
+              b.h *= popUp(now, Object.keys(BUILDINGS).indexOf(b.id));
+              currentHoverZ += b.lift;
+              drawBuilding(b, isNight, now);
+              currentHoverZ -= b.lift;
+              b.h = fullHeight;
+            },
           });
         });
 
-        TREES.forEach((t) => {
+        TREES.forEach((t, i) => {
           renderables.push({
             depth: t.gx + t.gy,
-            draw: () => drawTree(t, isNight, now),
+            draw: () => drawTree({ ...t, s: t.s * popUp(now, 2 + i * 0.3) }, isNight, now),
           });
         });
 
@@ -2282,11 +3321,12 @@
 
         cars.forEach((car) => {
           if (!prefersReducedMotion) {
+            const brake = carMayGo(car) ? 1 : 0;
             if (car.axis === "x") {
-              car.gx += car.speed;
+              car.gx += car.speed * step * brake;
               if (car.gx > 8.6) car.gx = -8.6;
             } else {
-              car.gy += car.speed;
+              car.gy += car.speed * step * brake;
               if (car.gy < -8.6) car.gy = 8.6;
             }
           }
@@ -2320,13 +3360,29 @@
           draw: () => drawShunsuiKyoraku(now),
         });
 
+        people.forEach((p) => renderables.push({ depth: p.gx + p.gy, draw: () => drawPerson(p) }));
+        renderables.push({ depth: cat.gx + cat.gy, draw: () => drawCat(now) });
+        renderables.push({ depth: CHAI.gx + CHAI.gy + 0.4, draw: () => drawChaiStall(now, isNight) });
+        renderables.push({ depth: 1.05, draw: () => drawStringLights(-1.2, now, isNight) });
+        renderables.push({ depth: 3.75, draw: () => drawStringLights(1.5, now, isNight) });
+
+        teaCups.forEach((cup) => {
+          if (!cup.found) renderables.push({ depth: cup.gx + cup.gy, draw: () => drawTeaCup(cup, now) });
+        });
+
         renderables.sort((a, b) => a.depth - b.depth);
         renderables.forEach((r) => r.draw());
+        if (isNight) drawNightLights(now);
+        drawDrone(now, isNight);
+        onIsland("rocket", now, () => drawRocketIsland(now, isNight));
+        drawIslandNames(isNight);
+        drawSpeech(isNight);
+        drawFireworks(now);
 
         // 7. Ambient Falling Sakura Petals & Splash/Slash Particles
         ambientPetals.forEach((ap) => {
-          ap.z -= 0.12;
-          ap.gx += Math.sin(now * 0.002 + ap.phase) * 0.012;
+          ap.z -= 0.12 * step;
+          ap.gx += Math.sin(now * 0.002 + ap.phase) * 0.012 * step;
           if (ap.z < 1) {
             ap.z = 38;
             ap.gx = (Math.random() - 0.5) * 16;
@@ -2339,10 +3395,10 @@
 
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
-          p.gx += p.vx;
-          p.gy += p.vy;
-          p.z += p.vz;
-          p.alpha -= 0.024;
+          p.gx += p.vx * step;
+          p.gy += p.vy * step;
+          p.z += p.vz * step;
+          p.alpha -= 0.024 * step;
           if (p.alpha <= 0) {
             particles.splice(i, 1);
             continue;
@@ -2360,27 +3416,28 @@
           const id = pin.getAttribute("data-target");
           const b = id ? BUILDINGS[id] : null;
           if (!b) return;
-          const anchor = iso(b.gx, b.gy, b.h + 22);
+          const anchor = iso(b.gx, b.gy, b.h + (b.pin || 22) + (b.lift || 0));
           pin.style.left = `${anchor.x * townScale}px`;
           pin.style.top = `${anchor.y * townScale}px`;
         });
       }
 
       let townVisible = true;
-      new IntersectionObserver(([entry]) => {
-        townVisible = entry.isIntersecting;
-      }).observe(town);
+      let skyVisible = false;
+      new IntersectionObserver(([entry]) => { townVisible = entry.isIntersecting; }).observe(town);
+      new IntersectionObserver(([entry]) => { skyVisible = entry.isIntersecting; }).observe(document.getElementById("sky-end"));
 
+      let last = performance.now();
       function tick(now) {
-        if (townVisible) {
-          renderSky(now);
-          renderTown(now);
-        }
-        requestAnimationFrame(tick);
+        requestAnimationFrame(tick); // first, so one bad frame can never stop the town
+        step = Math.min(3, Math.max(0, (now - last) / 16.667));
+        last = now;
+        if (townVisible || skyVisible) renderSky(now);
+        if (townVisible) renderTown(now);
       }
 
       updateProximityControls();
-
+      drawSigns();
       requestAnimationFrame(tick);
     })();
   </script>
