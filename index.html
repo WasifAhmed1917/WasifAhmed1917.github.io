@@ -290,6 +290,63 @@
       pointer-events: none;
     }
 
+    .chai-stop {
+      position: absolute;
+      transform: translate(-50%, -100%);
+      pointer-events: auto;
+    }
+
+    #chai-sign {
+      display: block;
+      border: 0;
+      padding: 3px 6px;
+      background: #874624;
+      box-shadow: inset 0 2px #b16a36, 0 2px #56301e;
+      color: #fff1ba;
+      font: 700 clamp(10px, 1vw, 13px)/1 "Silkscreen", monospace;
+      cursor: pointer;
+    }
+
+    @media (max-width: 520px) {
+      #chai-sign { padding: 2px 3px; font-size: 9px; }
+      .chai-stop { margin-left: -4px; }
+      .chai-stop #chai-reply:not(:empty) {
+        bottom: calc(100% + 8px);
+        padding: 4px 5px;
+        font-size: 10px;
+      }
+    }
+
+    #chai-sign::after {
+      content: "";
+      position: absolute;
+      inset: 0 -6px calc(-1 * var(--stall-height)) -6px;
+    }
+
+    #chai-reply:not(:empty) {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--pin-bg);
+      color: var(--pin-text);
+      border-radius: 6px;
+      padding: 5px 9px;
+      font: 600 11px/1.2 "IBM Plex Mono", monospace;
+      white-space: nowrap;
+      pointer-events: none;
+    }
+
+    #chai-reply:not(:empty)::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -5px;
+      border: 5px solid transparent;
+      border-top-color: var(--pin-bg);
+    }
+
     .pin-label {
       position: absolute;
       transform: translate(-50%, -100%);
@@ -449,12 +506,12 @@
     [data-vt="enter"]::view-transition-new(root) { animation: appear 380ms 260ms ease-out both; }
     [data-vt="home"]::view-transition-old(root) { animation: vanish 240ms ease-in both; }
     [data-vt="home"]::view-transition-new(root) { animation: fly-out 620ms 60ms cubic-bezier(0.16, 1, 0.3, 1) both; }
-    [data-vt="theme"]::view-transition-new(root) { animation: spread 760ms cubic-bezier(0.45, 0, 0.2, 1) both; }
+    [data-vt="theme"]::view-transition-new(root) { animation: appear 1450ms cubic-bezier(0.37, 0, 0.25, 1) both; }
     @keyframes fly-in { 60% { opacity: 1; } to { opacity: 0; transform: scale(3.2); } }
     @keyframes appear { from { opacity: 0; } }
     @keyframes vanish { to { opacity: 0; } }
     @keyframes fly-out { from { opacity: 0; transform: scale(2); } }
-    @keyframes spread { from { clip-path: circle(0 at var(--vx) var(--vy)); } to { clip-path: circle(150vmax at var(--vx) var(--vy)); } }
+    [data-vt="theme"]::view-transition { pointer-events: none; }
 
     .profile-layout {
       display: grid;
@@ -729,6 +786,10 @@
 
         <!-- Clean Floating Building Labels -->
         <div class="pin-layer" id="pin-layer">
+          <div class="chai-stop">
+            <button id="chai-sign" aria-label="Order chai">Chai</button>
+            <span id="chai-reply" role="status"></span>
+          </div>
           <button class="pin-label" data-target="about">
             <span class="pin-num">01</span> <span class="pin-name">about</span>
           </button>
@@ -906,13 +967,19 @@
       }
 
       // Runs a change inside a view transition centred on a point of the screen.
+      let currentTransition;
       function transition(kind, x, y, change) {
         if (prefersReducedMotion || !document.startViewTransition || document.hidden) return change();
         root.dataset.vt = kind;
         root.style.setProperty("--vx", x + "px");
         root.style.setProperty("--vy", y + "px");
         const vt = document.startViewTransition(change);
-        const done = () => { if (root.dataset.vt === kind) delete root.dataset.vt; };
+        currentTransition = vt;
+        const done = () => {
+          if (currentTransition !== vt) return;
+          delete root.dataset.vt;
+          currentTransition = null;
+        };
         vt.ready.catch(() => {});
         vt.finished.then(done, done);
       }
@@ -1328,7 +1395,25 @@
         },
       };
 
-      const CHAI = { gx: 3.2, gy: -7.2 };
+      const CHAI = { gx: -5.6, gy: 7.2 };
+      const chaiStop = document.querySelector(".chai-stop");
+      const chaiReply = document.getElementById("chai-reply");
+      let chaiUntil = 0;
+
+      document.getElementById("chai-sign").addEventListener("click", () => {
+        chaiUntil = performance.now() + 3500;
+        queueWalkTo(Math.round(CHAI.gx), Math.round(CHAI.gy) + 1);
+      });
+
+      function updateChai(now) {
+        const sign = iso(CHAI.gx, CHAI.gy, 44);
+        chaiStop.style.left = sign.x * townScale + "px";
+        chaiStop.style.top = sign.y * townScale + "px";
+        chaiStop.style.setProperty("--stall-height", 51 * townScale + "px");
+        const nearby = Math.hypot(shunsui.visGx - CHAI.gx, shunsui.visGy - CHAI.gy) < 1.7;
+        const message = nearby || now < chaiUntil ? "one chai, coming up" : "";
+        if (chaiReply.textContent !== message) chaiReply.textContent = message;
+      }
       const CAR_SCALE = 1.4;
       const LOG_LEN_SCALE = 1.5;
       const LOG_THICK_SCALE = 1.5;
@@ -2683,7 +2768,7 @@
       const people = [
         { at: 0, coat: ["#3fa796", "#2f8878", "#22695c"], hair: "#2b1d16", says: "the lab's hologram is new" },
         { at: 3, coat: ["#f6f1e4", "#e3dbc6", "#c4b998"], hair: "#4a4a55", says: "psst, click the rocket" },
-        { at: 6, coat: ["#8a6fd1", "#6f55b5", "#533d90"], hair: "#1d1a2b", says: "chai is by the lab" },
+        { at: 6, coat: ["#8a6fd1", "#6f55b5", "#533d90"], hair: "#1d1a2b", says: "chai is by the CV building" },
         { at: 8, coat: ["#e2703a", "#c4572a", "#99411d"], hair: "#3a2418", says: "watch out for the cars" },
         { at: 9, coat: ["#3d7dca", "#2f63a6", "#224a80"], hair: "#241a14", says: "the stones are quicker" },
       ].map((p) => ({ ...p, gx: PLACES[p.at][0], gy: PLACES[p.at][1], path: [], rest: 500 + p.at * 300, stride: 0 }));
@@ -2810,6 +2895,9 @@
         }
         drawPrism(gx - 0.6, gy + 1.15, 0.34, 0.34, 1.6, 7, ...wood);
         drawPrism(gx + 0.5, gy + 1.15, 0.34, 0.34, 1.6, 7, ...wood);
+        for (const offset of [-0.45, 0.45]) {
+          drawPrism(gx + offset, gy, 0.1, 0.1, 30, 46, ...wood);
+        }
         if (prefersReducedMotion) return;
         for (let i = 0; i < 3; i++) {
           const p = (now * 0.0004 + i / 3) % 1, s = iso(gx - 0.4 + 0.75, gy + 0.85, 21 + p * 24);
@@ -3376,7 +3464,8 @@
         drawDrone(now, isNight);
         onIsland("rocket", now, () => drawRocketIsland(now, isNight));
         drawIslandNames(isNight);
-        drawSpeech(isNight);
+        updateChai(now);
+        if (!chaiReply.textContent) drawSpeech(isNight);
         drawFireworks(now);
 
         // 7. Ambient Falling Sakura Petals & Splash/Slash Particles
